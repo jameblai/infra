@@ -19,7 +19,7 @@
     dock = {
       autohide = true;
       show-recents = false;
-      tilesize = 42;
+      tilesize = 64;
     };
   };
 }
