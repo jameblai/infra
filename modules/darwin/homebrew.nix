@@ -28,6 +28,7 @@
       "docker"
       "docker-buildx"
       "docker-compose"
+      "forgejo-cli"
       "muxinc/tap/mux"
       "opencode"
       "pi-coding-agent"
