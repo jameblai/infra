@@ -42,7 +42,6 @@
       "affinity-publisher"
       "android-studio"
       "basictex"
-      "betterdisplay"
       "cap"
       "chatgpt"
       "claude-code@latest"
