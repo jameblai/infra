@@ -1,3 +1,3 @@
 {
-  xdg.configFile."ghostty/config.ghostty".source = ../../../config/ghostty/config.ghostty;
+  xdg.configFile."ghostty/config".source = ../../../config/ghostty/config;
 }

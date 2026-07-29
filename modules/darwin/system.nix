@@ -1,4 +1,8 @@
 {
+  # Determinate Nix manages the Nix daemon/installation itself. Disable
+  # nix-darwin's native Nix management so activation does not abort.
+  nix.enable = false;
+
   system.defaults = {
     NSGlobalDomain = {
       AppleInterfaceStyle = "Dark";
