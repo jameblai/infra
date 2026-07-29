@@ -1,19 +1,93 @@
+{ username, ... }:
 {
-  # Boundary: portable CLI tools belong in Nix/Home Manager. Homebrew is for
-  # macOS app bundles, fonts, and documented vendor-only exceptions.
   homebrew = {
     enable = true;
     onActivation = {
       autoUpdate = false;
       upgrade = false;
-      cleanup = "none"; # Non-destructive until the complete inventory is reviewed.
+      cleanup = "uninstall";
     };
-    brews = [ ];
+    taps = [
+      {
+        name = "ampcode/tap";
+        trusted = true;
+      }
+      {
+        name = "muxinc/tap";
+        trusted = true;
+      }
+    ];
+    brews = [
+      "ampcode/tap/ampcode"
+      {
+        name = "cliproxyapi";
+        restart_service = "changed";
+      }
+      "cocoapods"
+      "colima"
+      "docker"
+      "docker-buildx"
+      "docker-compose"
+      "muxinc/tap/mux"
+      "vercel"
+      "vite-plus"
+      "watchman"
+    ];
     casks = [
+      "1password"
+      "affinity-designer"
+      "affinity-photo"
+      "affinity-publisher"
+      "android-studio"
+      "basictex"
+      "betterdisplay"
+      "cap"
+      "chatgpt"
+      "cleanshot"
+      "codex"
+      "codex-app"
+      "cursor"
+      "discord"
+      "dropbox"
+      "figma"
+      "floorp"
+      "font-inter"
+      "font-symbols-only-nerd-font"
+      "fork"
       "ghostty"
-      "orbstack"
+      "helium-browser"
+      "istat-menus"
+      "jetbrains-toolbox"
+      "jump-desktop"
+      "linear"
+      "lm-studio"
+      "microsoft-excel"
+      "microsoft-powerpoint"
+      "microsoft-word"
+      "mullvad-vpn"
+      "notion"
+      "obsidian"
+      "onlyoffice"
+      "paper-design"
+      "prismlauncher"
+      "protonvpn"
       "raycast"
-      "zed"
+      "roblox"
+      "sf-symbols"
+      "spotify"
+      "steam"
+      "t3-code@nightly"
+      "tailscale-app"
+      "visual-studio-code"
+      "wispr-flow"
+      "zen"
+      "zotero"
     ];
   };
+
+  system.activationScripts.postActivation.text = ''
+    echo >&2 "Configuring Vite+..."
+    sudo --user=${username} --set-home /opt/homebrew/bin/vp env setup --refresh
+    sudo --user=${username} --set-home /opt/homebrew/bin/vp env on
+  '';
 }

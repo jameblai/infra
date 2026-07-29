@@ -8,7 +8,6 @@
     ./terminal/ghostty.nix
     ./terminal/tmux.nix
     ./editors/neovim.nix
-    ./apps/zed.nix
   ];
 
   home = {
@@ -18,19 +17,24 @@
     packages = with pkgs; [
       bat
       btop
+      bun
       cloc
       cmake
       eza
+      fastfetch
       fd
       ffmpeg
       fzf
       gh
+      herdr
+      hunk
       imagemagick
       jq
       pandoc
       poppler
       python3
       ripgrep
+      stripe-cli
       tokei
       tree-sitter
       uv
@@ -41,6 +45,7 @@
       PNPM_HOME = "$HOME/Library/pnpm";
     };
     sessionPath = [
+      "$HOME/.cargo/bin"
       "$HOME/.local/bin"
       "$HOME/.lmstudio/bin"
       "$HOME/.opencode/bin"

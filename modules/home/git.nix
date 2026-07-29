@@ -11,8 +11,6 @@
       commit.gpgSign = true;
       tag.gpgSign = true;
       url."git@github.com:".insteadOf = "https://github.com/";
-      core.excludesFile = "~/.config/git/ignore";
     };
   };
-  xdg.configFile."git/ignore".text = "**/.claude/settings.local.json\n";
 }

@@ -6,10 +6,6 @@
       set fish_greeting
       ${pkgs.fzf}/bin/fzf --fish | source
     '';
-    shellInit = ''
-      test -f "$HOME/.cargo/env.fish"; and source "$HOME/.cargo/env.fish"
-      test -f "$HOME/.vite-plus/env.fish"; and source "$HOME/.vite-plus/env.fish"
-    '';
     shellAliases = {
       ".." = "cd ..";
       "..." = "cd ../..";
@@ -55,6 +51,9 @@
       rebuild = "sudo darwin-rebuild switch --flake $HOME/dotfiles#perlica";
     };
   };
+  xdg.configFile."fish/conf.d/vite-plus.fish".text = ''
+    source "$HOME/.vite-plus/env.fish"
+  '';
   programs.zoxide = {
     enable = true;
     enableFishIntegration = true;
