@@ -1,8 +1,5 @@
-{ pkgs, username, ... }:
+{ username, ... }:
 {
-  environment.systemPackages = with pkgs; [ git ];
-  environment.variables.EDITOR = "nvim";
-
   system.defaults = {
     NSGlobalDomain = {
       AppleInterfaceStyle = "Dark";

@@ -12,24 +12,39 @@
   ];
 
   home = {
-    username = username;
+    inherit username;
     homeDirectory = "/Users/${username}";
     stateVersion = "24.11";
     packages = with pkgs; [
-      bat btop cloc cmake eza fd ffmpeg fzf gh imagemagick jq
-      pandoc poppler python3 ripgrep tokei tree-sitter uv zoxide
+      bat
+      btop
+      cloc
+      cmake
+      eza
+      fd
+      ffmpeg
+      fzf
+      gh
+      imagemagick
+      jq
+      pandoc
+      poppler
+      python3
+      ripgrep
+      tokei
+      tree-sitter
+      uv
     ];
     sessionVariables = {
-      EDITOR = "nvim";
-      VISUAL = "nvim";
       PAGER = "less";
       ANDROID_HOME = "$HOME/Library/Android/sdk";
+      PNPM_HOME = "$HOME/Library/pnpm";
     };
     sessionPath = [
       "$HOME/.local/bin"
       "$HOME/.lmstudio/bin"
       "$HOME/.opencode/bin"
-      "$HOME/Library/pnpm"
+      "$HOME/Library/pnpm/bin"
       "$HOME/Library/Android/sdk/emulator"
       "$HOME/Library/Android/sdk/platform-tools"
     ];

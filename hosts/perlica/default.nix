@@ -1,10 +1,15 @@
 { pkgs, username, ... }:
 {
-  imports = [ ../../modules/darwin/system.nix ../../modules/darwin/homebrew.nix ];
+  imports = [
+    ../../modules/darwin/system.nix
+    ../../modules/darwin/homebrew.nix
+  ];
 
-  networking.hostName = "perlica";
-  networking.localHostName = "perlica";
-  networking.computerName = "perlica";
+  networking = {
+    hostName = "perlica";
+    localHostName = "perlica";
+    computerName = "perlica";
+  };
   system.primaryUser = username;
   users.users.${username} = {
     home = "/Users/${username}";
