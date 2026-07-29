@@ -31,6 +31,7 @@
         hunk
         imagemagick
         jq
+        nodejs
         pandoc
         poppler
         python3
