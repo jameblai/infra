@@ -79,7 +79,6 @@
       "sf-symbols"
       "spotify"
       "steam"
-      "t3-code"
       "tailscale-app"
       "visual-studio-code"
       "wispr-flow"
