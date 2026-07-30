@@ -6,7 +6,9 @@
     codex
     cursor-cli
     forgejo-cli
+    gcc
     ghostty
+    gnumake
     opencode
     pi-coding-agent
     wl-clipboard
