@@ -6,6 +6,7 @@
   networking = {
     hostName = "ardelia";
     networkmanager.enable = true;
+    firewall.interfaces.tailscale0.allowedTCPPorts = [ 3389 ];
   };
 
   nixpkgs = {
@@ -30,7 +31,7 @@
     xserver.enable = true;
     displayManager.gdm.enable = true;
     desktopManager.gnome.enable = true;
-    gnome.gnome-remote-desktop.enable = false;
+    gnome.gnome-remote-desktop.enable = true;
     tailscale.enable = true;
     openssh = {
       enable = true;
