@@ -1,5 +1,11 @@
 { helium, pkgs, t3code, ... }:
 {
+  dconf.settings = {
+    "org/gnome/desktop/interface" = {
+      color-scheme = "prefer-dark";
+    };
+  };
+
   home.packages = (with pkgs; [
     amp-cli
     claude-code
