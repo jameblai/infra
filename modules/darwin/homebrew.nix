@@ -50,6 +50,7 @@
       "codex"
       "codex-app"
       "cursor"
+      "cursor-cli"
       "discord"
       "dropbox"
       "figma"

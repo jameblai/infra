@@ -1,12 +1,10 @@
 { pkgs, username, ... }:
 {
-  # Copy the installer-generated file here before evaluating this host.
   imports = [ ./hardware-configuration.nix ];
 
   networking = {
     hostName = "ardelia";
     networkmanager.enable = true;
-    firewall.interfaces.tailscale0.allowedTCPPorts = [ 3389 ];
   };
 
   nixpkgs = {
@@ -28,10 +26,6 @@
   };
 
   services = {
-    xserver.enable = true;
-    displayManager.gdm.enable = true;
-    desktopManager.gnome.enable = true;
-    gnome.gnome-remote-desktop.enable = true;
     tailscale.enable = true;
     openssh = {
       enable = true;
