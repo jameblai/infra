@@ -17,7 +17,6 @@
       url = "github:schembriaiden/helium-browser-nix-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    t3code.url = "github:omarcresp/t3code-flake";
   };
 
   outputs =
@@ -28,7 +27,6 @@
       determinate,
       helium,
       nixpkgs,
-      t3code,
       ...
     }:
     let
@@ -75,7 +73,7 @@
               useUserPackages = true;
               backupFileExtension = "hm-backup";
               extraSpecialArgs = {
-                inherit helium t3code username;
+                inherit helium username;
                 platformHomeModules = [ ./modules/home/linux.nix ];
               };
               users.${username} = import ./modules/home;

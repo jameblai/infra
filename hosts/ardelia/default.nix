@@ -42,7 +42,6 @@
     AllowHybridSleep = "no";
     AllowSuspendThenHibernate = "no";
   };
-
   programs = {
     fish.enable = true;
     nix-ld.enable = true;
