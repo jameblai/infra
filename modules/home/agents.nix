@@ -6,6 +6,8 @@
       recursive = true;
     };
 
+    ".config/herdr/config.toml".source = ../../config/herdr/config.toml;
+
     ".pi/agent/settings.json".source = ../../.pi/agent/settings.json;
     ".pi/agent/extensions/herdr-agent-state.ts".source =
       ../../.pi/agent/extensions/herdr-agent-state.ts;
