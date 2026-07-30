@@ -1,4 +1,4 @@
-{ config, pkgs, username, ... }:
+{ config, pkgs, username, platformHomeModules ? [ ], ... }:
 {
   imports = [
     ./git.nix
@@ -8,11 +8,11 @@
     ./terminal/ghostty.nix
     ./terminal/tmux.nix
     ./editors/neovim.nix
-  ];
+  ] ++ platformHomeModules;
 
   home = {
     inherit username;
-    homeDirectory = "/Users/${username}";
+    homeDirectory = if pkgs.stdenv.isDarwin then "/Users/${username}" else "/home/${username}";
     stateVersion = "24.11";
     packages =
       (with pkgs; [
@@ -46,14 +46,16 @@
       ];
     sessionVariables = {
       PAGER = "less";
+    } // pkgs.lib.optionalAttrs pkgs.stdenv.isDarwin {
       ANDROID_HOME = "$HOME/Library/Android/sdk";
       PNPM_HOME = "$HOME/Library/pnpm";
     };
     sessionPath = [
-      "/opt/homebrew/bin"
-      "/opt/homebrew/sbin"
       "$HOME/.cargo/bin"
       "$HOME/.local/bin"
+    ] ++ pkgs.lib.optionals pkgs.stdenv.isDarwin [
+      "/opt/homebrew/bin"
+      "/opt/homebrew/sbin"
       "$HOME/.lmstudio/bin"
       "$HOME/Library/pnpm/bin"
       "/Applications/Ghostty.app/Contents/MacOS"

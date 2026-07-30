@@ -9,11 +9,11 @@
     functions = {
       history = "builtin history --show-time='%F %T '";
       backup = "cp -R $argv[1] $argv[1].bak";
-      rebuild = "sudo darwin-rebuild switch --flake $HOME/dotfiles#perlica";
+      rebuild = "$HOME/dotfiles/scripts/bootstrap.sh";
     };
   };
   xdg.configFile."fish/conf.d/vite-plus.fish".text = ''
-    source "$HOME/.vite-plus/env.fish"
+    test -f "$HOME/.vite-plus/env.fish"; and source "$HOME/.vite-plus/env.fish"
   '';
   programs.zoxide = {
     enable = true;

@@ -1,5 +1,5 @@
 {
-  description = "James Blair's perlica macOS configuration";
+  description = "James Blair's macOS and NixOS configurations";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
@@ -12,6 +12,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-homebrew.url = "github:zhaofengli-wip/nix-homebrew";
+    determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/3";
+    helium = {
+      url = "github:schembriaiden/helium-browser-nix-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    t3code.url = "github:omarcresp/t3code-flake";
   };
 
   outputs =
@@ -19,15 +25,18 @@
       nix-darwin,
       home-manager,
       nix-homebrew,
+      determinate,
+      helium,
+      nixpkgs,
+      t3code,
       ...
     }:
     let
       username = "jamesblair";
-      system = "aarch64-darwin";
     in
     {
       darwinConfigurations.perlica = nix-darwin.lib.darwinSystem {
-        inherit system;
+        system = "aarch64-darwin";
         specialArgs = { inherit username; };
         modules = [
           ./hosts/perlica
@@ -46,7 +55,29 @@
               useGlobalPkgs = true;
               useUserPackages = true;
               backupFileExtension = "hm-backup";
-              extraSpecialArgs = { inherit username; };
+              extraSpecialArgs = { inherit username; platformHomeModules = [ ]; };
+              users.${username} = import ./modules/home;
+            };
+          }
+        ];
+      };
+
+      nixosConfigurations.ardelia = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = { inherit username; };
+        modules = [
+          ./hosts/ardelia
+          determinate.nixosModules.default
+          home-manager.nixosModules.home-manager
+          {
+            home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
+              backupFileExtension = "hm-backup";
+              extraSpecialArgs = {
+                inherit helium t3code username;
+                platformHomeModules = [ ./modules/home/linux.nix ];
+              };
               users.${username} = import ./modules/home;
             };
           }
