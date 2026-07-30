@@ -46,6 +46,7 @@
     fish.enable = true;
     nix-ld.enable = true;
   };
+  virtualisation.docker.enable = true;
   environment = {
     shells = [ pkgs.fish ];
   };
