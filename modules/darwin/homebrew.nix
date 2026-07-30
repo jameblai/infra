@@ -59,7 +59,6 @@
       "fork"
       "ghostty"
       "helium-browser"
-      "istat-menus"
       "jetbrains-toolbox"
       "jump-desktop"
       "linear"
