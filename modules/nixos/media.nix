@@ -1,0 +1,70 @@
+{
+  pkgs,
+  username,
+  ...
+}:
+let
+  mediaCheckout = "/home/${username}/media";
+  mediaRoot = "/srv/media";
+  vpnEnvFile = "${mediaRoot}/secrets/vpn.env";
+in
+{
+  virtualisation.docker.enable = true;
+
+  environment.systemPackages = [ pkgs.docker-compose ];
+
+  users.groups.media.gid = 994;
+  users.users.${username}.extraGroups = [ "media" ];
+
+  systemd.tmpfiles.rules = [
+    "d ${mediaRoot} 0750 ${username} media -"
+    "d ${mediaRoot}/appdata 0770 ${username} media -"
+    "d ${mediaRoot}/appdata/gluetun 0770 ${username} media -"
+    "d ${mediaRoot}/appdata/jellyfin 0770 ${username} media -"
+    "d ${mediaRoot}/appdata/jellyfin/cache 0770 ${username} media -"
+    "d ${mediaRoot}/appdata/jellyfin/config 0770 ${username} media -"
+    "d ${mediaRoot}/appdata/prowlarr 0770 ${username} media -"
+    "d ${mediaRoot}/appdata/qbittorrent 0770 ${username} media -"
+    "d ${mediaRoot}/appdata/radarr 0770 ${username} media -"
+    "d ${mediaRoot}/appdata/sonarr 0770 ${username} media -"
+    "d ${mediaRoot}/data 2775 ${username} media -"
+    "d ${mediaRoot}/data/library 2775 ${username} media -"
+    "d ${mediaRoot}/data/library/movies 2775 ${username} media -"
+    "d ${mediaRoot}/data/library/tv 2775 ${username} media -"
+    "d ${mediaRoot}/data/torrents 2775 ${username} media -"
+    "d ${mediaRoot}/data/torrents/incomplete 2775 ${username} media -"
+    "d ${mediaRoot}/data/torrents/movies 2775 ${username} media -"
+    "d ${mediaRoot}/data/torrents/tv 2775 ${username} media -"
+    "d ${mediaRoot}/secrets 0700 ${username} media -"
+  ];
+
+  systemd.services.media = {
+    description = "Media Docker Compose stack";
+    wantedBy = [ "multi-user.target" ];
+    after = [
+      "docker.service"
+      "network-online.target"
+    ];
+    requires = [ "docker.service" ];
+    wants = [ "network-online.target" ];
+
+    unitConfig = {
+      ConditionPathExists = [
+        "${mediaCheckout}/compose.yaml"
+        vpnEnvFile
+      ];
+      RequiresMountsFor = mediaCheckout;
+    };
+
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      WorkingDirectory = mediaCheckout;
+      ExecStartPre = "${pkgs.docker-compose}/bin/docker-compose config --quiet";
+      ExecStart = "${pkgs.docker-compose}/bin/docker-compose up --detach --remove-orphans";
+      ExecStop = "${pkgs.docker-compose}/bin/docker-compose down";
+      TimeoutStartSec = "30min";
+      TimeoutStopSec = 120;
+    };
+  };
+}

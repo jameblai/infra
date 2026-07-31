@@ -1,6 +1,10 @@
 { pkgs, username, ... }:
 {
-  imports = [ ./hardware-configuration.nix ];
+  imports = [
+    ./hardware-configuration.nix
+    ../../modules/nixos/media.nix
+    ../../modules/nixos/tailscale-serve.nix
+  ];
 
   networking = {
     hostName = "ardelia";
@@ -46,7 +50,6 @@
     fish.enable = true;
     nix-ld.enable = true;
   };
-  virtualisation.docker.enable = true;
   environment = {
     shells = [ pkgs.fish ];
   };
