@@ -13,7 +13,7 @@ let
     sonarr = 8989;
   };
   tailscale = "${config.services.tailscale.package}/bin/tailscale";
-  serveConfig = pkgs.writeText "tailscale-media-services.json" (
+  serveConfig = pkgs.writeText "media-tailscale.json" (
     builtins.toJSON {
       version = "0.0.1";
       services = lib.mapAttrs' (
@@ -27,8 +27,8 @@ let
   );
 in
 {
-  systemd.services.tailscale-media-services = {
-    description = "Tailscale Serve media services";
+  systemd.services.media-tailscale = {
+    description = "Media services via Tailscale Serve";
     wantedBy = [ "multi-user.target" ];
     after = [
       "media.service"

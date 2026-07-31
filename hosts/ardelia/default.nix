@@ -3,7 +3,7 @@
   imports = [
     ./hardware-configuration.nix
     ../../modules/nixos/media.nix
-    ../../modules/nixos/tailscale-serve.nix
+    ../../modules/nixos/media-tailscale.nix
   ];
 
   networking = {
