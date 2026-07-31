@@ -6,6 +6,12 @@
       recursive = true;
     };
 
+    ".claude/skills" = {
+      source = config.lib.file.mkOutOfStoreSymlink
+        "${config.home.homeDirectory}/.agents/skills";
+      force = true;
+    };
+
     ".config/herdr/config.toml".source = ../../config/herdr/config.toml;
 
     ".pi/agent/settings.json".source = ../../.pi/agent/settings.json;
@@ -15,11 +21,6 @@
       source = config.lib.file.mkOutOfStoreSymlink
         "${config.home.homeDirectory}/dotfiles/.pi/agent/extensions/web-tools";
       force = true;
-    };
-
-    ".claude" = {
-      source = ../../.claude;
-      recursive = true;
     };
   };
 }
