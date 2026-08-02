@@ -16,6 +16,7 @@ in
     gnumake
     opencode
     pi-coding-agent
+    railway
     wl-clipboard
   ]) ++ [
     helium.packages.${pkgs.stdenv.hostPlatform.system}.default
