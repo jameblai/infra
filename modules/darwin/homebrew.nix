@@ -63,6 +63,7 @@
       "helium-browser"
       "jetbrains-toolbox"
       "jump-desktop"
+      "kitlangton-hex"
       "linear"
       "lm-studio"
       "microsoft-excel"

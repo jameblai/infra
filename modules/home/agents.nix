@@ -2,13 +2,13 @@
 {
   home.file = {
     ".agents/skills" = {
-      source = ../../.agents/skills;
+      source = ../../skills;
       recursive = true;
     };
 
     ".claude/skills" = {
       source = config.lib.file.mkOutOfStoreSymlink
-        "${config.home.homeDirectory}/.agents/skills";
+        "${config.home.homeDirectory}/skills";
       force = true;
     };
 
