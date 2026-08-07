@@ -38,6 +38,19 @@ in
     "d ${mediaRoot}/secrets 0700 ${username} media -"
   ];
 
+  blair.tailscaleServe.backends = {
+    jellyfin = 8096;
+    prowlarr = 9696;
+    qbittorrent = 8080;
+    radarr = 7878;
+    sonarr = 8989;
+  };
+
+  systemd.services.tailscale-serve = {
+    after = [ "media.service" ];
+    wants = [ "media.service" ];
+  };
+
   systemd.services.media = {
     description = "Media Docker Compose stack";
     wantedBy = [ "multi-user.target" ];

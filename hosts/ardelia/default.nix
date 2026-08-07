@@ -3,7 +3,8 @@
   imports = [
     ./hardware-configuration.nix
     ../../modules/nixos/media.nix
-    ../../modules/nixos/media-tailscale.nix
+    ../../modules/nixos/stirling-pdf.nix
+    ../../modules/nixos/tailscale-serve.nix
   ];
 
   networking = {
@@ -61,6 +62,7 @@
     shell = pkgs.fish;
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIADPkvYyRBKYzQagvBoqxOSCGlcSSZI5TwG7IpvSc+NC james@blair.nz"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKJ2FHf2aoh9b6yODU9ILAMk/ioGgSEuPqNO8ex8APyT james@DESKTOP-DIIGV8F"
     ];
   };
 
