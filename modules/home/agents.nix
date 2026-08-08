@@ -8,7 +8,7 @@
 
     ".claude/skills" = {
       source = config.lib.file.mkOutOfStoreSymlink
-        "${config.home.homeDirectory}/skills";
+        "${config.home.homeDirectory}/dotfiles/skills";
       force = true;
     };
 
