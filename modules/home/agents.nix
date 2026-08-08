@@ -1,11 +1,21 @@
 { config, ... }:
+let
+  agentSkillsSource = ../../skills;
+  agentSkillDirectoryNames = builtins.attrNames (
+    builtins.filterAttrs (_: fileType: fileType == "directory") (
+      builtins.readDir agentSkillsSource
+    )
+  );
+  agentSkillDirectoryLinks = builtins.listToAttrs (
+    builtins.map (skillName: {
+      name = ".agents/skills/${skillName}";
+      value.source = agentSkillsSource + "/${skillName}";
+    }) agentSkillDirectoryNames
+  );
+in
 {
-  home.file = {
-    ".agents/skills" = {
-      source = ../../skills;
-      recursive = true;
-    };
-
+  # Codex follows symlinked skill directories but ignores symlinked SKILL.md files.
+  home.file = agentSkillDirectoryLinks // {
     ".claude/skills" = {
       source = config.lib.file.mkOutOfStoreSymlink
         "${config.home.homeDirectory}/dotfiles/skills";
