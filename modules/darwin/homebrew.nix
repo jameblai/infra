@@ -50,6 +50,7 @@
       "cleanshot"
       "codex"
       "codex-app"
+      "conductor"
       "cursor"
       "cursor-cli"
       "discord"
