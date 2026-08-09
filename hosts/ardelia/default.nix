@@ -48,7 +48,5 @@
 
   users.users.${username}.extraGroups = [ "networkmanager" ];
 
-  security.sudo.wheelNeedsPassword = true;
-
   system.stateVersion = "25.11";
 }

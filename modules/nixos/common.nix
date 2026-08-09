@@ -23,4 +23,6 @@
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHSosGFxdBXQPF9VZ/j19jssOdrwSFtP+hD79CtJIzrh"
     ];
   };
+
+  security.sudo.wheelNeedsPassword = true;
 }
