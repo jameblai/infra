@@ -50,6 +50,7 @@
       "cleanshot"
       "codex"
       "codex-app"
+      "codexbar"
       "conductor"
       "cursor"
       "cursor-cli"
