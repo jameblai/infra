@@ -51,6 +51,7 @@
       PNPM_HOME = "$HOME/Library/pnpm";
     };
     sessionPath = [
+      "$HOME/.bun/bin"
       "$HOME/.cargo/bin"
       "$HOME/.local/bin"
     ] ++ pkgs.lib.optionals pkgs.stdenv.isDarwin [
