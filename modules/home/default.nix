@@ -30,6 +30,7 @@
         herdr
         hunk
         imagemagick
+        jdk
         jq
         nodejs
         pandoc
