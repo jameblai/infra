@@ -1,4 +1,4 @@
-{ helium, pkgs, username, ... }:
+{ pkgs, username, ... }:
 let
   t3code = pkgs.writeShellScriptBin "t3" ''
     exec ${pkgs.nodejs}/bin/npx --yes t3@latest "$@"
@@ -12,14 +12,12 @@ in
     cursor-cli
     forgejo-cli
     gcc
-    ghostty
     gnumake
     opencode
     pi-coding-agent
     railway
     wl-clipboard
   ]) ++ [
-    helium.packages.${pkgs.stdenv.hostPlatform.system}.default
     t3code
   ];
 
@@ -33,6 +31,6 @@ in
   home.file.".config/systemd/user/t3code.service.d/10-nix.conf".text = ''
     [Service]
     Environment="PATH=/etc/profiles/per-user/${username}/bin:%h/.local/bin:%h/.cargo/bin:/run/wrappers/bin:/run/current-system/sw/bin:/nix/var/nix/profiles/default/bin"
-    Environment="SHELL=${pkgs.bashInteractive}/bin/bash"
+    Environment="SHELL=${pkgs.fish}/bin/fish"
   '';
 }

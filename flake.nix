@@ -13,6 +13,10 @@
     };
     nix-homebrew.url = "github:zhaofengli-wip/nix-homebrew";
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/3";
+    nixos-wsl = {
+      url = "github:nix-community/NixOS-WSL/main";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     helium = {
       url = "github:schembriaiden/helium-browser-nix-flake";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -26,6 +30,7 @@
       nix-homebrew,
       determinate,
       helium,
+      nixos-wsl,
       nixpkgs,
       ...
     }:
@@ -74,6 +79,32 @@
               backupFileExtension = "hm-backup";
               extraSpecialArgs = {
                 inherit helium username;
+                platformHomeModules = [
+                  ./modules/home/linux.nix
+                  ./modules/home/linux-desktop.nix
+                ];
+              };
+              users.${username} = import ./modules/home;
+            };
+          }
+        ];
+      };
+
+      nixosConfigurations.estella = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = { inherit username; };
+        modules = [
+          ./hosts/estella
+          nixos-wsl.nixosModules.default
+          determinate.nixosModules.default
+          home-manager.nixosModules.home-manager
+          {
+            home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
+              backupFileExtension = "hm-backup";
+              extraSpecialArgs = {
+                inherit username;
                 platformHomeModules = [ ./modules/home/linux.nix ];
               };
               users.${username} = import ./modules/home;
