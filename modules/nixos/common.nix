@@ -17,8 +17,10 @@
     extraGroups = [ "wheel" ];
     shell = pkgs.fish;
     openssh.authorizedKeys.keys = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIADPkvYyRBKYzQagvBoqxOSCGlcSSZI5TwG7IpvSc+NC james@blair.nz"
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKJ2FHf2aoh9b6yODU9ILAMk/ioGgSEuPqNO8ex8APyT james@DESKTOP-DIIGV8F"
+      # perlica (Apple Silicon macOS)
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIADPkvYyRBKYzQagvBoqxOSCGlcSSZI5TwG7IpvSc+NC"
+      # estella (x86-64 NixOS on WSL2)
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHSosGFxdBXQPF9VZ/j19jssOdrwSFtP+hD79CtJIzrh"
     ];
   };
 
