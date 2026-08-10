@@ -16,6 +16,10 @@
         name = "muxinc/tap";
         trusted = true;
       }
+      {
+        name = "nikitabobko/tap";
+        trusted = true;
+      }
     ];
     brews = [
       "ampcode/tap/ampcode"
@@ -39,6 +43,7 @@
     ];
     casks = [
       "1password"
+      "aerospace"
       "affinity-designer"
       "affinity-photo"
       "affinity-publisher"
