@@ -91,6 +91,7 @@
       "steam"
       "t3-code"
       "tailscale-app"
+      "thebrowsercompany-dia"
       "visual-studio-code"
       "wispr-flow"
       "zen"
