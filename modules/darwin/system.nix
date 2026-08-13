@@ -5,12 +5,21 @@
 
   system.defaults = {
     NSGlobalDomain = {
-      AppleInterfaceStyle = "Dark";
+      NSAutomaticCapitalizationEnabled = false;
+      NSAutomaticDashSubstitutionEnabled = false;
+      NSAutomaticPeriodSubstitutionEnabled = false;
+      NSAutomaticQuoteSubstitutionEnabled = false;
+      NSAutomaticSpellingCorrectionEnabled = false;
       AppleShowAllExtensions = true;
+      NSNavPanelExpandedStateForSaveMode = true;
+      NSNavPanelExpandedStateForSaveMode2 = true;
+      PMPrintingExpandedStateForPrint = true;
+      PMPrintingExpandedStateForPrint2 = true;
     };
     finder = {
       AppleShowAllFiles = true;
       AppleShowAllExtensions = true;
+      FXDefaultSearchScope = "SCcf";
       FXPreferredViewStyle = "Nlsv";
       FXEnableExtensionChangeWarning = false;
       ShowPathbar = true;
