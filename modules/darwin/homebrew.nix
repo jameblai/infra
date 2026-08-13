@@ -48,6 +48,7 @@
       "affinity-photo"
       "affinity-publisher"
       "android-studio"
+      "aside"
       "basictex"
       "cap"
       "chatgpt"
