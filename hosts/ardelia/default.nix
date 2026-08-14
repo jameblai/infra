@@ -28,6 +28,12 @@
     graphics.enable = true;
   };
 
+  virtualisation.libvirtd = {
+    enable = true;
+    onBoot = "start";
+    onShutdown = "shutdown";
+  };
+
   services = {
     tailscale.enable = true;
     openssh = {
@@ -46,7 +52,10 @@
     AllowSuspendThenHibernate = "no";
   };
 
-  users.users.${username}.extraGroups = [ "networkmanager" ];
+  users.users.${username}.extraGroups = [
+    "libvirtd"
+    "networkmanager"
+  ];
 
   system.stateVersion = "25.11";
 }
