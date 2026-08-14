@@ -58,7 +58,7 @@ radarr:
       propers_and_repacks: do_not_prefer
 
     media_naming:
-      folder: default
+      folder: jellyfin-tmdb
       movie:
         rename: true
-        standard: default
+        standard: jellyfin-anime-tmdb
