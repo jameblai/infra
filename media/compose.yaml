@@ -14,7 +14,7 @@ x-logging: &default-logging
 
 services:
   gluetun:
-    image: qmcgaw/gluetun:v3.41.1@sha256:1a5bf4b4820a879cdf8d93d7ef0d2d963af56670c9ebff8981860b6804ebc8ab
+    image: qmcgaw/gluetun:v3.41.3@sha256:fa19cc76b2af13d57a8d3dc3066f2ada061b1c761b8aecf989b3877c0486e027
     restart: unless-stopped
     cap_add:
       - NET_ADMIN
@@ -39,7 +39,7 @@ services:
     logging: *default-logging
 
   qbittorrent:
-    image: lscr.io/linuxserver/qbittorrent:5.2.3_v2.0.13-ls469@sha256:b024436f8ca665d16d9a997d26fd27fdf867ee5566ba09f32764e7b2976d3e02
+    image: lscr.io/linuxserver/qbittorrent:5.2.3_v2.0.14-ls471@sha256:6816d2b144b1eb97665f886e41e18a14d026ba78c9d0953fc68a1211ea819433
     restart: unless-stopped
     network_mode: service:gluetun
     depends_on:
@@ -59,7 +59,7 @@ services:
     logging: *default-logging
 
   prowlarr:
-    image: lscr.io/linuxserver/prowlarr:version-2.3.5.5327@sha256:2489c6dbaf11e3a6d71aeb2e6980d04193d4af611aa7064a974851222fd41722
+    image: lscr.io/linuxserver/prowlarr:version-2.5.2.5491@sha256:1295cff29d10b486c0d8324d1559a552140a5932bf8b3d87e398654414f63f92
     restart: unless-stopped
     environment: *linuxserver-environment
     ports:
@@ -73,7 +73,7 @@ services:
     logging: *default-logging
 
   sonarr:
-    image: lscr.io/linuxserver/sonarr:version-4.0.17.2952@sha256:02bc962946fef994e67a38152446df25c10a52f8583aefeeb6467f9dd44cab99
+    image: lscr.io/linuxserver/sonarr:version-4.0.19.2979@sha256:373159ba768e23a3a1c497d9f2b936addf8fd5b1fdce7dd6a14080ac928bfda0
     restart: unless-stopped
     environment: *linuxserver-environment
     ports:
@@ -88,7 +88,7 @@ services:
     logging: *default-logging
 
   radarr:
-    image: lscr.io/linuxserver/radarr:version-6.3.0.10514@sha256:e35056574cdc695a9ee745aa1ecda9eab3842450bf4b7b8471b023790fa3861d
+    image: lscr.io/linuxserver/radarr:version-6.3.0.10514@sha256:a45b5ab0f850f39edb4cc9c95bbd967b52ddc3d4574a4dfb45561177db6c88f4
     restart: unless-stopped
     environment: *linuxserver-environment
     ports:
