@@ -26,3 +26,6 @@ recovers without leaking traffic after both a Gluetun restart and a host reboot.
 
 Images are pinned by version and digest. Update and verify one service at a
 time; do not use in-app or unattended container updates.
+
+For the anime-focused TRaSH Guides configuration and Recyclarr automation plan,
+start with [`guides/README.md`](guides/README.md).

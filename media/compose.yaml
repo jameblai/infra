@@ -102,6 +102,25 @@ services:
       - no-new-privileges:true
     logging: *default-logging
 
+  recyclarr:
+    image: ghcr.io/recyclarr/recyclarr:8@sha256:73303ba5ee647b6492fee917d3a781c6e59b6cab08f9dfce9482a950846f564f
+    restart: unless-stopped
+    user: "1000:994"
+    environment:
+      CRON_SCHEDULE: "0 4 * * 0"
+    volumes:
+      - /srv/media/appdata/recyclarr:/config
+      - ./recyclarr.yml:/config/recyclarr.yml:ro
+      - /srv/media/secrets/recyclarr.yml:/config/secrets.yml:ro
+    networks:
+      - media
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    logging: *default-logging
+
   jellyfin:
     image: ghcr.io/jellyfin/jellyfin:10.11.11@sha256:45f648c382a0c8b552582fcea40e95cb17c5d475473a891cba0eb7523fb92112
     restart: unless-stopped
