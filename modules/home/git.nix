@@ -12,6 +12,10 @@
       tag.gpgSign = true;
       init.defaultBranch = "main";
       url."git@github.com:".insteadOf = "https://github.com/";
+
+      # Cursor's `origin` CLI wants to write this itself, but the generated
+      # config is a read-only nix store symlink, so declare it here.
+      credential."https://origin.cursor.com".helper = "!$HOME/.local/bin/origin credential-helper";
     };
     ignores = [ "**/.claude/settings.local.json" ];
   };

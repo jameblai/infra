@@ -17,10 +17,6 @@
       url = "github:nix-community/NixOS-WSL/main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    helium = {
-      url = "github:schembriaiden/helium-browser-nix-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs =
@@ -29,7 +25,6 @@
       home-manager,
       nix-homebrew,
       determinate,
-      helium,
       nixos-wsl,
       nixpkgs,
       ...
@@ -78,10 +73,9 @@
               useUserPackages = true;
               backupFileExtension = "hm-backup";
               extraSpecialArgs = {
-                inherit helium username;
+                inherit username;
                 platformHomeModules = [
                   ./modules/home/linux.nix
-                  ./modules/home/linux-desktop.nix
                 ];
               };
               users.${username} = import ./modules/home;

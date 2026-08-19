@@ -12,7 +12,7 @@
 
   home = {
     inherit username;
-    homeDirectory = if pkgs.stdenv.isDarwin then "/Users/${username}" else "/home/${username}";
+    homeDirectory = if pkgs.stdenv.hostPlatform.isDarwin then "/Users/${username}" else "/home/${username}";
     stateVersion = "24.11";
     packages =
       (with pkgs; [
@@ -47,22 +47,19 @@
       ];
     sessionVariables = {
       PAGER = "less";
-    } // pkgs.lib.optionalAttrs pkgs.stdenv.isDarwin {
-      ANDROID_HOME = "$HOME/Library/Android/sdk";
+    } // pkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
       PNPM_HOME = "$HOME/Library/pnpm";
     };
     sessionPath = [
       "$HOME/.bun/bin"
       "$HOME/.cargo/bin"
       "$HOME/.local/bin"
-    ] ++ pkgs.lib.optionals pkgs.stdenv.isDarwin [
+    ] ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
       "/opt/homebrew/bin"
       "/opt/homebrew/sbin"
       "$HOME/.lmstudio/bin"
       "$HOME/Library/pnpm/bin"
       "/Applications/Ghostty.app/Contents/MacOS"
-      "$HOME/Library/Android/sdk/emulator"
-      "$HOME/Library/Android/sdk/platform-tools"
     ];
   };
 

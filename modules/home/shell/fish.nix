@@ -12,9 +12,6 @@
       rebuild = "$HOME/dotfiles/scripts/bootstrap.sh";
     };
   };
-  xdg.configFile."fish/conf.d/vite-plus.fish".text = ''
-    test -f "$HOME/.vite-plus/env.fish"; and source "$HOME/.vite-plus/env.fish"
-  '';
   xdg.configFile."fish/conf.d/share.fish".text = ''
     function share
       if test (count $argv) -ne 1; or not test -f "$argv[1]"

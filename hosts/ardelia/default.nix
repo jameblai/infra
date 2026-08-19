@@ -4,7 +4,6 @@
     ./hardware-configuration.nix
     ../../modules/nixos/common.nix
     ../../modules/nixos/media.nix
-    ../../modules/nixos/stirling-pdf.nix
     ../../modules/nixos/tailscale-serve.nix
   ];
 
