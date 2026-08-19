@@ -20,6 +20,7 @@
       "claude-code@latest"
       "cleanshot"
       "codex"
+      "cursor"
       "cursor-cli"
       "discord"
       "dropbox"
@@ -39,7 +40,6 @@
       "raycast"
       "spotify"
       "tailscale-app"
-      "visual-studio-code"
       "zotero"
     ];
   };
