@@ -17,6 +17,7 @@
       "affinity-photo"
       "affinity-publisher"
       "basictex"
+      "claude"
       "claude-code@latest"
       "cleanshot"
       "codex"
@@ -40,6 +41,7 @@
       "raycast"
       "spotify"
       "tailscale-app"
+      "wispr-flow"
       "zotero"
     ];
   };
