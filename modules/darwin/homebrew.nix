@@ -29,6 +29,7 @@
       "ghostty"
       "google-chrome"
       "grok-bot"
+      "hermes-desktop"
       "kitlangton-hex"
       "lm-studio"
       "microsoft-excel"
