@@ -23,6 +23,7 @@ in
     };
 
     ".config/herdr/config.toml".source = ../../config/herdr/config.toml;
+    ".config/mcp/mcp.json".source = ../../config/mcp/mcp.json;
 
     ".pi/agent/settings.json".source = ../../.pi/agent/settings.json;
     ".pi/agent/extensions/herdr-agent-state.ts".source =
