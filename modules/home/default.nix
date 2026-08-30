@@ -34,7 +34,7 @@
         jq
         nodejs
         pandoc
-        poppler
+        poppler-utils
         python3
         ripgrep
         stripe-cli

@@ -8,7 +8,10 @@
     withPython3 = false;
     withRuby = false;
     # jdtls ships its own JDK 21 runtime; mason's build fails to link on NixOS
-    extraPackages = with pkgs; [ jdt-language-server ];
+    extraPackages = with pkgs; [
+      basedpyright
+      jdt-language-server
+    ];
   };
   xdg.configFile = {
     "nvim/init.lua".source = ../../../config/nvim/init.lua;

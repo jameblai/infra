@@ -42,6 +42,7 @@
       "spotify"
       "tailscale-app"
       "wispr-flow"
+      "yubico-authenticator"
       "zotero"
     ];
   };
