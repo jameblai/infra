@@ -25,7 +25,7 @@ services:
         required: true
     environment:
       FIREWALL: "on"
-      FIREWALL_INPUT_PORTS: "8080"
+      FIREWALL_INPUT_PORTS: "8080,5030"
       TZ: Etc/UTC
       VPN_TYPE: wireguard
       VPN_PORT_FORWARDING_UP_COMMAND: >-
@@ -38,6 +38,7 @@ services:
         http://127.0.0.1:8080/api/v2/app/setPreferences'
     ports:
       - 127.0.0.1:8080:8080
+      - 127.0.0.1:5030:5030
     volumes:
       - /srv/media/appdata/gluetun:/gluetun
     networks:
@@ -103,6 +104,68 @@ services:
     volumes:
       - /srv/media/appdata/radarr:/config
       - /srv/media/data:/data
+    networks:
+      - media
+    security_opt:
+      - no-new-privileges:true
+    logging: *default-logging
+
+  lidarr:
+    image: lscr.io/linuxserver/lidarr:version-3.1.0.4875@sha256:044d616beb43c5e7810991242c6a9c42b93ff238c8c0850684939634ea751208
+    restart: unless-stopped
+    environment: *linuxserver-environment
+    ports:
+      - 127.0.0.1:8686:8686
+    volumes:
+      - /srv/media/appdata/lidarr:/config
+      - /srv/media/data:/data
+    networks:
+      - media
+    security_opt:
+      - no-new-privileges:true
+    logging: *default-logging
+
+  slskd:
+    image: slskd/slskd:0.26.0@sha256:ecd4026d4f8fb504e2cc55323efa2c1f5b56d20d3686b018249cc36b48ea17a6
+    restart: unless-stopped
+    user: "1000:994"
+    network_mode: service:gluetun
+    depends_on:
+      gluetun:
+        condition: service_healthy
+        restart: true
+    env_file:
+      - path: /srv/media/secrets/slskd.env
+        required: true
+    environment:
+      SLSKD_DOWNLOADS_DIR: /downloads/complete
+      SLSKD_INCOMPLETE_DIR: /downloads/incomplete
+      SLSKD_NO_HTTPS: "true"
+      SLSKD_REMOTE_CONFIGURATION: "false"
+      SLSKD_UMASK: "002"
+    volumes:
+      - /srv/media/appdata/slskd:/app
+      - /srv/media/data/soulseek:/downloads
+    security_opt:
+      - no-new-privileges:true
+    logging: *default-logging
+
+  soularr:
+    image: ghcr.io/mrusse/soularr:1.0.0@sha256:7f62b460ffe464395ce0cbea40b32c9a2b36e1cc765b3fb586ae26d8827086df
+    restart: unless-stopped
+    user: "1000:994"
+    depends_on:
+      lidarr:
+        condition: service_started
+      slskd:
+        condition: service_started
+    environment:
+      SCRIPT_INTERVAL: "300"
+      TZ: Etc/UTC
+      WEBUI_ENABLED: "false"
+    volumes:
+      - /srv/media/appdata/soularr:/data
+      - /srv/media/data/soulseek/complete:/downloads
     networks:
       - media
     security_opt:

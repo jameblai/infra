@@ -5,15 +5,19 @@ before enabling broad automatic searches.
 
 ## Configuration checks
 
-- Prowlarr tests both application connections successfully.
+- Prowlarr tests all three application connections successfully.
 - At least one anime indexer is synchronized and tests successfully in Sonarr
   and Radarr.
-- Sonarr and Radarr test qBittorrent at `gluetun:8080` successfully.
+- Sonarr, Radarr, and Lidarr test qBittorrent at `gluetun:8080` successfully.
 - Sonarr has root `/data/library/tv` and category `sonarr`.
 - Radarr has root `/data/library/movies` and category `radarr`.
+- Lidarr has root `/data/library/music` and category `lidarr`.
+- slskd writes completed downloads to `/downloads/complete`.
+- Soularr can reach Lidarr at `http://lidarr:8686` and slskd at
+  `http://gluetun:5030`.
 - Both apps show `[Anime] Remux-1080p` with TRaSH custom formats and scores.
 - New Sonarr titles use series type `Anime`.
-- Jellyfin has separate Shows and Movies libraries.
+- Jellyfin has separate Shows, Movies, and Music libraries.
 
 ## Test a release decision
 
