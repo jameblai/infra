@@ -24,6 +24,8 @@ in
     "d ${mediaRoot}/appdata/jellyfin/cache 0770 ${username} media -"
     "d ${mediaRoot}/appdata/jellyfin/config 0770 ${username} media -"
     "d ${mediaRoot}/appdata/lidarr 0770 ${username} media -"
+    "d ${mediaRoot}/appdata/navidrome 0770 ${username} media -"
+    "d ${mediaRoot}/appdata/navidrome/backups 0770 ${username} media -"
     "d ${mediaRoot}/appdata/prowlarr 0770 ${username} media -"
     "d ${mediaRoot}/appdata/qbittorrent 0770 ${username} media -"
     "d ${mediaRoot}/appdata/radarr 0770 ${username} media -"
@@ -49,11 +51,13 @@ in
   blair.tailscaleServe.backends = {
     jellyfin = 8096;
     lidarr = 8686;
+    navidrome = 4533;
     prowlarr = 9696;
     qbittorrent = 8080;
     radarr = 7878;
     sonarr = 8989;
     slskd = 5030;
+    soularr = 8265;
   };
 
   systemd.services.tailscale-serve = {
