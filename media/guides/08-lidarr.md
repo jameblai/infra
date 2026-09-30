@@ -31,8 +31,7 @@ guide for track naming, quality definitions, metadata profiles, and file
 management. Lidarr uses embedded tags heavily, so test naming and tag-writing
 settings with one album before importing an existing collection.
 
-The final library belongs to Lidarr. Jellyfin should mount it read-only and use
-a dedicated Music library pointed at `/data/library/music`.
+The final library belongs to Lidarr. Navidrome mounts it read-only at `/music`.
 
 ## Validate one import
 

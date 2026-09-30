@@ -49,15 +49,25 @@ slskd shares Gluetun's network namespace. Its WebUI is available through the
 `slskd` Tailscale service, while Soularr reaches it at `http://gluetun:5030`.
 Soulseek traffic therefore uses the VPN.
 
-The VPN provider currently supplies one forwarded port, and qBittorrent owns
-it. slskd can make outbound connections but does not receive that forwarded
-port. This may reduce search results or prevent transfers with peers that also
-lack an inbound port. Giving slskd a forwarded port needs either a second VPN
-tunnel or a deliberate decision to move the existing port away from
-qBittorrent.
+slskd gets a forwarded port through its native Gluetun integration
+(`SLSKD_VPN=true`, `SLSKD_VPN_PORT_FORWARDING=true` in `compose.yaml`). It
+polls Gluetun's control server every few seconds, takes the first of the two
+forwarded ports, and delays its Soulseek login until the VPN and port are
+ready; if the VPN drops, it disconnects from Soulseek. qBittorrent owns the
+second port via the `port-sync` service (see the qBittorrent guide). No
+manual port configuration is needed: never hardcode the Soulseek listen
+port, since both public ports rotate whenever the tunnel reconnects.
 
-Soularr's unauthenticated WebUI is disabled. Inspect it with
-`docker compose logs soularr` and edit its runtime `config.ini` on the host.
+Gluetun's control server is bound to loopback inside its own network
+namespace and exposes only read access to the forwarded ports and public IP
+(see `gluetun/auth-config.toml`); slskd reaches it at
+`http://127.0.0.1:8000`.
+
+Soularr's WebUI has no authentication. It binds only to loopback port `8265`
+and is exposed as the `soularr` Tailscale service. Inspect it at
+`https://soularr.<tailnet>.ts.net` and edit its runtime `config.ini` on the
+host when needed. `docker compose logs soularr` remains useful for startup and
+search progress.
 
 ## First-run checks
 

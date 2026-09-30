@@ -1,8 +1,9 @@
 # Media
 
 Docker Compose stack for Gluetun, qBittorrent, Prowlarr, Sonarr, Radarr, Lidarr,
-slskd, Soularr, and Jellyfin on `ardelia`. Runtime data and secrets live under
-`/srv/media`; WebUI ports bind only to loopback and are exposed as named
+slskd, Soularr, Navidrome, and Jellyfin on `ardelia`. Navidrome serves music;
+Jellyfin serves shows and movies. Runtime data and secrets live under
+`/srv/media`. WebUI ports bind only to loopback and are exposed as named
 Tailscale Services at `https://<service>.<tailnet>.ts.net`.
 
 ## Setup

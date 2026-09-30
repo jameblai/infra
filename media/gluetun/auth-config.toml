@@ -1,0 +1,23 @@
+# Gluetun control-server authentication (mounted at /gluetun/auth/config.toml).
+#
+# Least privilege for dual-port forwarding:
+# - slskd's native VPN integration polls GET /v1/publicip/ip and
+#   GET /v1/portforward (it always takes the first forwarded port).
+# - port-sync polls GET /v1/portforward (it takes the second port).
+#
+# Both run inside Gluetun's network namespace and the server is bound to
+# loopback only (HTTP_CONTROL_SERVER_ADDRESS=127.0.0.1:8000), so
+# unauthenticated reads here are reachable solely by local, trusted
+# containers -- the same trust boundary as qBittorrent's "Bypass
+# authentication for clients on localhost". Every other control-server
+# route stays private (no default role is defined).
+
+[[roles]]
+name = "portforward-read"
+routes = ["GET /v1/portforward"]
+auth = "none"
+
+[[roles]]
+name = "publicip-read"
+routes = ["GET /v1/publicip/ip"]
+auth = "none"

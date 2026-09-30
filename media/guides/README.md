@@ -18,9 +18,10 @@ requirements. The Recyclarr guide explains how to change those preferences.
 5. [Radarr](04-radarr.md)
 6. [Recyclarr automation](05-recyclarr.md)
 7. [Jellyfin](06-jellyfin.md)
-8. [Lidarr](08-lidarr.md)
-9. [Soularr and slskd](09-soularr-slskd.md)
-10. [End-to-end validation](10-validation.md)
+8. [Navidrome](07-navidrome.md)
+9. [Lidarr](08-lidarr.md)
+10. [Soularr and slskd](09-soularr-slskd.md)
+11. [End-to-end validation](10-validation.md)
 
 ## What Recyclarr can automate
 
@@ -51,7 +52,8 @@ profile.
 ```
 
 The same tree appears to qBittorrent, Sonarr, Radarr, and Lidarr as `/data`.
-Jellyfin only sees the read-only library tree as `/data/library`.
+Jellyfin sees the read-only library tree as `/data/library`; Navidrome sees only
+the read-only music library as `/music`.
 
 ## Upstream references
 
