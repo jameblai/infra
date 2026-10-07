@@ -29,6 +29,7 @@
       "ghostty"
       "google-chrome"
       "grok-bot"
+      "helium-browser"
       "hermes-desktop"
       "kitlangton-hex"
       "lm-studio"
