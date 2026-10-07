@@ -35,6 +35,7 @@
       "microsoft-excel"
       "microsoft-powerpoint"
       "microsoft-word"
+      "muse-code"
       "notion"
       "obsidian"
       "onlyoffice"
