@@ -1,10 +1,38 @@
-{ pkgs, username, ... }:
+{
+  options,
+  pkgs,
+  username,
+  ...
+}:
 {
   nixpkgs.config.allowUnfree = true;
 
   programs = {
     fish.enable = true;
-    nix-ld.enable = true;
+    nix-ld = {
+      enable = true;
+      # Libraries for T3 Code's headless Chrome (chrome-headless-shell).
+      libraries =
+        options.programs.nix-ld.libraries.default
+        ++ (with pkgs; [
+          alsa-lib
+          at-spi2-core
+          dbus
+          expat
+          glib
+          libgbm
+          libx11
+          libxcb
+          libxcomposite
+          libxdamage
+          libxext
+          libxfixes
+          libxkbcommon
+          libxrandr
+          nspr
+          nss
+        ]);
+    };
   };
 
   environment = {
