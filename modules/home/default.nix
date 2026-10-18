@@ -43,6 +43,24 @@
         uv
       ])
       ++ [
+        (pkgs.texliveSmall.withPackages (ps: with ps; [
+          circuitikz
+          tcolorbox
+          environ
+          trimspaces
+          etoolbox
+          booktabs
+          enumitem
+          fancyhdr
+          microtype
+          geometry
+          amsmath
+          tools
+          xcolor
+          pgf
+          colortbl
+          pdfcol
+        ]))
         config.programs.home-manager.package
       ];
     sessionVariables = {
