@@ -54,6 +54,8 @@
     openssh.authorizedKeys.keys = [
       # perlica
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIADPkvYyRBKYzQagvBoqxOSCGlcSSZI5TwG7IpvSc+NC"
+      # ardelia
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILFqvkt2os075p7WOId2M8i0RCEhfX5IGSGFGOW452tB"
       # estella
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHSosGFxdBXQPF9VZ/j19jssOdrwSFtP+hD79CtJIzrh"
       # DESKTOP-DIIGV8F
