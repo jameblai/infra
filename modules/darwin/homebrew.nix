@@ -36,6 +36,7 @@
       "onlyoffice"
       "raycast"
       "spotify"
+      "t3-code"
       "tailscale-app"
       "wispr-flow"
       "yubico-authenticator"
