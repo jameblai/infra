@@ -17,6 +17,9 @@
       url = "github:nix-community/NixOS-WSL/main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Daily-updated coding-agent binaries. Leave nixpkgs unfollowed so we
+    # get Numtide's pin and binary cache instead of rebuilding against ours.
+    llm-agents.url = "github:numtide/llm-agents.nix";
   };
 
   outputs =
@@ -27,10 +30,28 @@
       determinate,
       nixos-wsl,
       nixpkgs,
+      llm-agents,
       ...
     }:
     let
       username = "jamesblair";
+      mkHomeManager =
+        {
+          system,
+          platformHomeModules ? [ ],
+        }:
+        {
+          home-manager = {
+            useGlobalPkgs = true;
+            useUserPackages = true;
+            backupFileExtension = "hm-backup";
+            extraSpecialArgs = {
+              inherit username platformHomeModules;
+              llmAgents = llm-agents.packages.${system};
+            };
+            users.${username} = import ./modules/home;
+          };
+        };
     in
     {
       darwinConfigurations.perlica = nix-darwin.lib.darwinSystem {
@@ -48,15 +69,7 @@
             };
           }
           home-manager.darwinModules.home-manager
-          {
-            home-manager = {
-              useGlobalPkgs = true;
-              useUserPackages = true;
-              backupFileExtension = "hm-backup";
-              extraSpecialArgs = { inherit username; platformHomeModules = [ ]; };
-              users.${username} = import ./modules/home;
-            };
-          }
+          (mkHomeManager { system = "aarch64-darwin"; })
         ];
       };
 
@@ -67,20 +80,10 @@
           ./hosts/ardelia
           determinate.nixosModules.default
           home-manager.nixosModules.home-manager
-          {
-            home-manager = {
-              useGlobalPkgs = true;
-              useUserPackages = true;
-              backupFileExtension = "hm-backup";
-              extraSpecialArgs = {
-                inherit username;
-                platformHomeModules = [
-                  ./modules/home/linux.nix
-                ];
-              };
-              users.${username} = import ./modules/home;
-            };
-          }
+          (mkHomeManager {
+            system = "x86_64-linux";
+            platformHomeModules = [ ./modules/home/linux.nix ];
+          })
         ];
       };
 
@@ -92,18 +95,10 @@
           nixos-wsl.nixosModules.default
           determinate.nixosModules.default
           home-manager.nixosModules.home-manager
-          {
-            home-manager = {
-              useGlobalPkgs = true;
-              useUserPackages = true;
-              backupFileExtension = "hm-backup";
-              extraSpecialArgs = {
-                inherit username;
-                platformHomeModules = [ ./modules/home/linux.nix ];
-              };
-              users.${username} = import ./modules/home;
-            };
-          }
+          (mkHomeManager {
+            system = "x86_64-linux";
+            platformHomeModules = [ ./modules/home/linux.nix ];
+          })
         ];
       };
     };

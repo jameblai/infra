@@ -7,10 +7,6 @@
       upgrade = false;
       cleanup = "uninstall";
     };
-    brews = [
-      "opencode"
-      "pi-coding-agent"
-    ];
     casks = [
       "1password"
       "affinity-designer"
@@ -18,9 +14,7 @@
       "affinity-publisher"
       "basictex"
       "chatgpt"
-      "claude-code"
       "cleanshot"
-      "codex"
       "cursor"
       "discord"
       "dropbox"
@@ -29,7 +23,6 @@
       "font-symbols-only-nerd-font"
       "ghostty"
       "google-chrome"
-      "grok-build"
       "grok-bot"
       "helium-browser"
       "hermes-desktop"
@@ -38,7 +31,6 @@
       "microsoft-excel"
       "microsoft-powerpoint"
       "microsoft-word"
-      "muse-code"
       "notion"
       "obsidian"
       "onlyoffice"

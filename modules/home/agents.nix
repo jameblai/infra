@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, llmAgents, ... }:
 let
   agentSkillsSource = ../../skills;
   agentSkillDirectoryNames = builtins.attrNames (
@@ -14,6 +14,15 @@ let
   );
 in
 {
+  home.packages = with llmAgents; [
+    claude-code
+    codex
+    grok
+    muse-code
+    opencode2
+    pi
+  ];
+
   # Codex follows symlinked skill directories but ignores symlinked SKILL.md files.
   home.file = agentSkillDirectoryLinks // {
     ".claude/skills" = {
@@ -26,8 +35,6 @@ in
     ".config/mcp/mcp.json".source = ../../config/mcp/mcp.json;
 
     ".pi/agent/settings.json".source = ../../.pi/agent/settings.json;
-    ".pi/agent/extensions/herdr-agent-state.ts".source =
-      ../../.pi/agent/extensions/herdr-agent-state.ts;
     ".pi/agent/extensions/web-tools" = {
       source = config.lib.file.mkOutOfStoreSymlink
         "${config.home.homeDirectory}/dotfiles/.pi/agent/extensions/web-tools";
