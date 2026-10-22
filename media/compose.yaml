@@ -14,7 +14,7 @@ x-logging: &default-logging
 
 services:
   gluetun:
-    image: qmcgaw/gluetun@sha256:2733bb22b27e3efa7a9f2cef9057ec12791b8b225793fcd3dbfd0508404dfc25
+    image: qmcgaw/gluetun@sha256:c2ee4191762fca6b6a3c3359a731198a95d9c9af4db32d466e223bf3a84e779b
     restart: unless-stopped
     cap_add:
       - NET_ADMIN
@@ -49,7 +49,7 @@ services:
     logging: *default-logging
 
   qbittorrent:
-    image: lscr.io/linuxserver/qbittorrent:5.2.3_v2.0.15-ls478@sha256:caab2ebce30799ab342c374ea268fef4ec063a8ec3733a4e5d4a8e856ee32ce8
+    image: lscr.io/linuxserver/qbittorrent:5.3.0_v2.1.2-ls484@sha256:e887804fa9de4c60f5f0fb1f3a7e4febe40a8f69fe736f70c4e8589b1f868dab
     restart: unless-stopped
     network_mode: service:gluetun
     depends_on:
@@ -71,7 +71,7 @@ services:
     # Reconciles qBittorrent's listen port with Gluetun's second forwarded
     # port (slskd's native integration owns the first). Stock image; the
     # sync logic is the mounted repo script, stdlib only.
-    image: python:3.13-alpine3.23@sha256:6438599575cca0d1df94aeee0d2ae088d4d8846eab554b2ee7784a3a6df0d516
+    image: python:3.15-alpine3.24@sha256:a58bff94159509f3a3f774da8c244001b74e0348139c421956abf991bfc9f1b8
     restart: unless-stopped
     user: "1000:994"
     network_mode: service:gluetun
@@ -90,7 +90,7 @@ services:
     logging: *default-logging
 
   prowlarr:
-    image: lscr.io/linuxserver/prowlarr:version-2.6.5.5623@sha256:f2b26429893d4c4cb71941b7ee50b1bdecd9d5f9f9e02d5410615e9f4f7c8d95
+    image: lscr.io/linuxserver/prowlarr:version-2.6.5.5623@sha256:b3b00047ed20f6ce2b16780145cb6a0acb51c9e28ea6aa6f5dcd33c7034f1797
     restart: unless-stopped
     environment: *linuxserver-environment
     ports:
@@ -104,7 +104,7 @@ services:
     logging: *default-logging
 
   sonarr:
-    image: lscr.io/linuxserver/sonarr:version-4.0.20.3014@sha256:f247545d23ba8b233d6604575347e48a623fe6ad75dda02348bf81917f3b5c06
+    image: lscr.io/linuxserver/sonarr:version-4.0.20.3014@sha256:889dcc58c6aea859033985894b519b2e6b1e55d92527ed123f9f52e42ae7c97b
     restart: unless-stopped
     environment: *linuxserver-environment
     ports:
@@ -119,7 +119,7 @@ services:
     logging: *default-logging
 
   radarr:
-    image: lscr.io/linuxserver/radarr:version-6.4.4.10685@sha256:adb6c09d6b729ea5e642c99cea35af72702ef476bf4763f153299ac5db9f0b4f
+    image: lscr.io/linuxserver/radarr:version-6.4.4.10685@sha256:fc0ae3c50f8128b97e84381903ec8d6845c3a569641cb7117c124376cccb57c1
     restart: unless-stopped
     environment: *linuxserver-environment
     ports:
@@ -134,7 +134,7 @@ services:
     logging: *default-logging
 
   lidarr:
-    image: lscr.io/linuxserver/lidarr:version-3.1.0.4875@sha256:044d616beb43c5e7810991242c6a9c42b93ff238c8c0850684939634ea751208
+    image: lscr.io/linuxserver/lidarr:version-3.1.0.4875@sha256:d8549ff9ea29b4015c32257360652c1000c31ea471a2b3f0835ae77292faf35b
     restart: unless-stopped
     environment: *linuxserver-environment
     ports:
@@ -149,7 +149,7 @@ services:
     logging: *default-logging
 
   slskd:
-    image: slskd/slskd:0.26.0@sha256:ecd4026d4f8fb504e2cc55323efa2c1f5b56d20d3686b018249cc36b48ea17a6
+    image: slskd/slskd:0.26.1@sha256:588af49abc3088d639c8f1174d3bfad6e92c093a275a593140e3ac9311ebf6c4
     restart: unless-stopped
     user: "1000:994"
     network_mode: service:gluetun
@@ -206,7 +206,7 @@ services:
     logging: *default-logging
 
   recyclarr:
-    image: ghcr.io/recyclarr/recyclarr:8@sha256:6e69e009e1cd7493ff6093e8e187b5d3788c75b4a2c0c5127b6a1beda1c19728
+    image: ghcr.io/recyclarr/recyclarr:8.8.0@sha256:b1fbb929ba718fdbdac2c1fc25b32b0ae916d7a5a0892c2068c9bfae6f1a9209
     restart: unless-stopped
     user: "1000:994"
     environment:
@@ -245,7 +245,7 @@ services:
     logging: *default-logging
 
   jellyfin:
-    image: ghcr.io/jellyfin/jellyfin:12.1@sha256:008ec8024bdaaa6f0a3f0de468e185633eeba9d67c56936e8dbf5ef6b8d6200f
+    image: ghcr.io/jellyfin/jellyfin:12.2@sha256:c3efa69a22f2691fc88d6bb035e87a8560e395a6047f062fb381c61c3185e8f5
     restart: unless-stopped
     user: "1000:994"
     group_add:
