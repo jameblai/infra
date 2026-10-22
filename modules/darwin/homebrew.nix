@@ -20,6 +20,7 @@
       "figma"
       "font-inter"
       "font-symbols-only-nerd-font"
+      "getoutline"
       "ghostty"
       "google-chrome"
       "grok-bot"
