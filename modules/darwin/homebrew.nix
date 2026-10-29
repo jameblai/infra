@@ -7,6 +7,12 @@
       upgrade = false;
       cleanup = "uninstall";
     };
+    taps = [
+      "growlyx/tap"
+    ];
+    brews = [
+      "growlyx/tap/tailmux"
+    ];
     casks = [
       "1password"
       "affinity-designer"
