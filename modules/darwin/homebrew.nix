@@ -8,6 +8,7 @@
       cleanup = "uninstall";
     };
     taps = [
+      "anomalyco/tap"
       "growlyx/tap"
     ];
     brews = [
@@ -15,6 +16,7 @@
     ];
     casks = [
       "1password"
+      "anomalyco/tap/hex"
       "affinity-designer"
       "affinity-photo"
       "affinity-publisher"
@@ -31,7 +33,6 @@
       "google-chrome"
       "grok-bot"
       "helium-browser"
-      "kitlangton-hex"
       "lm-studio"
       "microsoft-excel"
       "microsoft-powerpoint"
