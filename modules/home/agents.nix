@@ -20,7 +20,6 @@ in
     grok
     muse-code
     opencode2
-    pi
   ];
 
   # Codex follows symlinked skill directories but ignores symlinked SKILL.md files.
@@ -33,12 +32,5 @@ in
 
     ".config/herdr/config.toml".source = ../../config/herdr/config.toml;
     ".config/mcp/mcp.json".source = ../../config/mcp/mcp.json;
-
-    ".pi/agent/settings.json".source = ../../.pi/agent/settings.json;
-    ".pi/agent/extensions/web-tools" = {
-      source = config.lib.file.mkOutOfStoreSymlink
-        "${config.home.homeDirectory}/dotfiles/.pi/agent/extensions/web-tools";
-      force = true;
-    };
   };
 }
