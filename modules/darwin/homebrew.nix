@@ -31,6 +31,7 @@
       "getoutline"
       "ghostty"
       "google-chrome"
+      "granola"
       "grok-bot"
       "helium-browser"
       "lm-studio"
