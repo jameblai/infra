@@ -81,5 +81,12 @@
     ];
   };
 
+  # GitCafe CLI (`cafe`) is only distributed as a Bun global package.
+  home.activation.installGitcafeCli = config.lib.dag.entryAfter [ "writeBoundary" ] ''
+    if [ ! -x "$HOME/.bun/bin/cafe" ]; then
+      run ${pkgs.bun}/bin/bun install -g @gitcafe/cli
+    fi
+  '';
+
   programs.home-manager.enable = true;
 }
