@@ -21,6 +21,7 @@
       "affinity-photo"
       "affinity-publisher"
       "basictex"
+      "betterdisplay"
       "cleanshot"
       "cursor"
       "discord"
