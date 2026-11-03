@@ -7,16 +7,8 @@
       upgrade = false;
       cleanup = "uninstall";
     };
-    taps = [
-      "anomalyco/tap"
-      "growlyx/tap"
-    ];
-    brews = [
-      "growlyx/tap/tailmux"
-    ];
     casks = [
       "1password"
-      "anomalyco/tap/hex"
       "affinity-designer"
       "affinity-photo"
       "affinity-publisher"
