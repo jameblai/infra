@@ -34,29 +34,8 @@
     onShutdown = "shutdown";
   };
 
-  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 445 ];
-
   services = {
     tailscale.enable = true;
-    samba = {
-      enable = true;
-      openFirewall = false;
-      settings = {
-        global = {
-          "server min protocol" = "SMB3_00";
-          "smb encrypt" = "required";
-          "map to guest" = "Never";
-        };
-        data = {
-          path = "/srv/media/data";
-          "read only" = "no";
-          "valid users" = username;
-          "force group" = "media";
-          "create mask" = "0664";
-          "directory mask" = "2775";
-        };
-      };
-    };
     openssh = {
       enable = true;
       settings = {
