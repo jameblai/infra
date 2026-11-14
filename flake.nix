@@ -13,10 +13,6 @@
     };
     nix-homebrew.url = "github:zhaofengli-wip/nix-homebrew";
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/3";
-    nixos-wsl = {
-      url = "github:nix-community/NixOS-WSL/main";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     # Daily-updated coding-agent binaries. Leave nixpkgs unfollowed so we
     # get Numtide's pin and binary cache instead of rebuilding against ours.
     llm-agents.url = "github:numtide/llm-agents.nix";
@@ -28,7 +24,6 @@
       home-manager,
       nix-homebrew,
       determinate,
-      nixos-wsl,
       nixpkgs,
       llm-agents,
       ...
@@ -78,21 +73,6 @@
         specialArgs = { inherit username; };
         modules = [
           ./hosts/ardelia
-          determinate.nixosModules.default
-          home-manager.nixosModules.home-manager
-          (mkHomeManager {
-            system = "x86_64-linux";
-            platformHomeModules = [ ./modules/home/linux.nix ];
-          })
-        ];
-      };
-
-      nixosConfigurations.estella = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        specialArgs = { inherit username; };
-        modules = [
-          ./hosts/estella
-          nixos-wsl.nixosModules.default
           determinate.nixosModules.default
           home-manager.nixosModules.home-manager
           (mkHomeManager {
