@@ -29,8 +29,5 @@ in
         "${config.home.homeDirectory}/dotfiles/skills";
       force = true;
     };
-
-    ".config/herdr/config.toml".source = ../../config/herdr/config.toml;
-    ".config/mcp/mcp.json".source = ../../config/mcp/mcp.json;
   };
 }

@@ -27,7 +27,6 @@
         ffmpeg
         fzf
         gh
-        herdr
         hunk
         imagemagick
         jdk
