@@ -1,0 +1,56 @@
+#cloud-config
+hostname: tsuzuri
+timezone: Pacific/Auckland
+manage_etc_hosts: true
+disable_root: true
+ssh_pwauth: false
+users:
+  - name: jamesblair
+    gecos: James Blair
+    groups: [sudo]
+    shell: /usr/bin/fish
+    lock_passwd: true
+    sudo: ['ALL=(ALL) NOPASSWD:ALL']
+    ssh_authorized_keys:
+      - ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBIDI1K+yns/mo4n9MX3/tTDW5Vhvpo9+gs9gvA698jQ7UswoVua6F3kdR5zf/Y7qK/CnTnboxzjuIufOETP1Y9c= james@blair.nz
+package_update: true
+packages:
+  - ca-certificates
+  - git
+  - curl
+  - ufw
+  - unattended-upgrades
+  - apt-listchanges
+  - qemu-guest-agent
+  - stow
+  - fish
+  - zram-tools
+write_files:
+  - path: /etc/ssh/sshd_config.d/00-hardening.conf
+    content: |
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      PermitRootLogin no
+  - path: /etc/apt/apt.conf.d/20auto-upgrades
+    content: |
+      APT::Periodic::Update-Package-Lists "1";
+      APT::Periodic::Unattended-Upgrade "1";
+  - path: /etc/default/zramswap
+    content: |
+      ALGO=zstd
+      PERCENT=25
+      PRIORITY=100
+  - path: /etc/default/grub.d/99-console-recovery.cfg
+    content: |
+      GRUB_TIMEOUT_STYLE=menu
+      GRUB_TIMEOUT=5
+runcmd:
+  - [systemctl, enable, --now, qemu-guest-agent]
+  - [sh, -ec, 'curl -fsSL https://tailscale.com/install.sh -o /run/install-tailscale.sh; sh /run/install-tailscale.sh']
+  - [ufw, default, deny, incoming]
+  - [ufw, default, allow, outgoing]
+  - [ufw, allow, in, 'on', tailscale0]
+  - [ufw, --force, enable]
+  - [sh, -ec, 'sshd -t; systemctl reload ssh']
+  - [systemctl, restart, zramswap]
+  - [update-grub]
