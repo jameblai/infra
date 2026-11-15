@@ -7,7 +7,10 @@
   nixpkgs.config.allowUnfree = true;
 
   programs = {
-    fish.enable = true;
+    fish = {
+      enable = true;
+      interactiveShellInit = "set -g fish_greeting";
+    };
     starship.enable = true;
     tmux = {
       enable = true;
