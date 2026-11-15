@@ -1,5 +1,4 @@
 {
-  options,
   pkgs,
   username,
   ...
@@ -7,43 +6,45 @@
 {
   nixpkgs.config.allowUnfree = true;
 
-  nix.settings = {
-    extra-substituters = [ "https://cache.numtide.com" ];
-    extra-trusted-public-keys = [
-      "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
-    ];
-  };
-
   programs = {
     fish.enable = true;
-    nix-ld = {
+    starship.enable = true;
+    tmux = {
       enable = true;
-      # Libraries for T3 Code's headless Chrome (chrome-headless-shell).
-      libraries =
-        options.programs.nix-ld.libraries.default
-        ++ (with pkgs; [
-          alsa-lib
-          at-spi2-core
-          dbus
-          expat
-          glib
-          libgbm
-          libx11
-          libxcb
-          libxcomposite
-          libxdamage
-          libxext
-          libxfixes
-          libxkbcommon
-          libxrandr
-          nspr
-          nss
-        ]);
+      shortcut = "a";
+      terminal = "tmux-256color";
+      extraConfig = ''
+        set -g mouse on
+        set -g base-index 1
+        setw -g pane-base-index 1
+        set -g renumber-windows on
+        set -g status-keys emacs
+        setw -g clock-mode-style 12
+      '';
+    };
+    neovim = {
+      enable = true;
+      defaultEditor = true;
+      viAlias = true;
+      vimAlias = true;
+    };
+    git = {
+      enable = true;
+      config.user = {
+        name = "James Blair";
+        email = "james@blair.nz";
+      };
     };
   };
 
   environment = {
     shells = [ pkgs.fish ];
+    systemPackages = with pkgs; [
+      btop
+      ripgrep
+      jq
+      fd
+    ];
   };
 
   users.users.${username} = {
@@ -52,10 +53,7 @@
     extraGroups = [ "wheel" ];
     shell = pkgs.fish;
     openssh.authorizedKeys.keys = [
-      # perlica
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIADPkvYyRBKYzQagvBoqxOSCGlcSSZI5TwG7IpvSc+NC"
-      # ardelia
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILFqvkt2os075p7WOId2M8i0RCEhfX5IGSGFGOW452tB"
+      "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBIDI1K+yns/mo4n9MX3/tTDW5Vhvpo9+gs9gvA698jQ7UswoVua6F3kdR5zf/Y7qK/CnTnboxzjuIufOETP1Y9c= james@blair.nz"
     ];
   };
 

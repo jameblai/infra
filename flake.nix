@@ -74,11 +74,6 @@
         modules = [
           ./hosts/ardelia
           determinate.nixosModules.default
-          home-manager.nixosModules.home-manager
-          (mkHomeManager {
-            system = "x86_64-linux";
-            platformHomeModules = [ ./modules/home/linux.nix ];
-          })
         ];
       };
     };
