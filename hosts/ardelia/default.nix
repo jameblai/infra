@@ -4,7 +4,6 @@
     ./hardware-configuration.nix
     ../../modules/nixos/common.nix
     ../../modules/nixos/media.nix
-    ../../modules/nixos/openspeedtest.nix
     ../../modules/nixos/tailscale-serve.nix
   ];
 
@@ -21,6 +20,9 @@
       efi.canTouchEfiVariables = true;
     };
     kernelPackages = pkgs.linuxPackages_latest;
+    # Drop page cache (mostly qBittorrent's) before swapping out VM and
+    # process memory.
+    kernel.sysctl."vm.swappiness" = 10;
   };
   hardware = {
     enableRedistributableFirmware = true;
