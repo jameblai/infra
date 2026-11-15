@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Keep qBittorrent's listen port synced to one of Gluetun's forwarded ports.
+"""Keep qBittorrent's listen port synced to Gluetun's forwarded port.
 
 Gluetun requests VPN_PORT_FORWARDING_PORTS_COUNT ports from the provider
-(currently 2 on ProtonVPN). slskd's native Gluetun integration always takes
-the first port, so this script assigns qBittorrent the second one
-(PORT_INDEX=1).
+(currently 1 on ProtonVPN), and this script assigns qBittorrent that port
+(PORT_INDEX=0).
 
 Loop, every POLL_INTERVAL seconds:
   1. GET Gluetun's /v1/portforward and pick ports[PORT_INDEX].
@@ -33,7 +32,7 @@ import urllib.request
 
 GTN_URL = "http://127.0.0.1:8000"
 QBT_URL = "http://127.0.0.1:8080"
-PORT_INDEX = 1
+PORT_INDEX = 0
 POLL_INTERVAL = 30
 QBIT_IFACE = "tun0"
 HTTP_TIMEOUT = 10

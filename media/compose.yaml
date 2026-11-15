@@ -25,20 +25,18 @@ services:
         required: true
     environment:
       FIREWALL: "on"
-      FIREWALL_INPUT_PORTS: "8080,5030"
+      FIREWALL_INPUT_PORTS: "8080"
       TZ: Etc/UTC
       VPN_TYPE: wireguard
-      # Two forwarded ports: slskd's native integration takes the first,
-      # port-sync assigns the second to qBittorrent (see guides).
-      VPN_PORT_FORWARDING_PORTS_COUNT: "2"
+      # One forwarded port; port-sync assigns it to qBittorrent (see guides).
+      VPN_PORT_FORWARDING_PORTS_COUNT: "1"
       # Control server is consumed from inside this network namespace only
-      # (slskd, port-sync). Bound to loopback; least-privilege auth roles
+      # (port-sync). Bound to loopback; least-privilege auth roles
       # come from the mounted config file.
       HTTP_CONTROL_SERVER_ADDRESS: 127.0.0.1:8000
       HTTP_CONTROL_SERVER_AUTH_CONFIG_FILEPATH: /gluetun/auth/config.toml
     ports:
       - 127.0.0.1:8080:8080
-      - 127.0.0.1:5030:5030
     volumes:
       - /srv/media/appdata/gluetun:/gluetun
       - ./gluetun/auth-config.toml:/gluetun/auth/config.toml:ro
@@ -68,8 +66,8 @@ services:
     logging: *default-logging
 
   port-sync:
-    # Reconciles qBittorrent's listen port with Gluetun's second forwarded
-    # port (slskd's native integration owns the first). Stock image; the
+    # Reconciles qBittorrent's listen port with Gluetun's forwarded port.
+    # Stock image; the
     # sync logic is the mounted repo script, stdlib only.
     image: python:3.15-alpine3.24@sha256:a58bff94159509f3a3f774da8c244001b74e0348139c421956abf991bfc9f1b8
     restart: unless-stopped
@@ -133,78 +131,6 @@ services:
       - no-new-privileges:true
     logging: *default-logging
 
-  lidarr:
-    image: lscr.io/linuxserver/lidarr:version-3.1.0.4875@sha256:d8549ff9ea29b4015c32257360652c1000c31ea471a2b3f0835ae77292faf35b
-    restart: unless-stopped
-    environment: *linuxserver-environment
-    ports:
-      - 127.0.0.1:8686:8686
-    volumes:
-      - /srv/media/appdata/lidarr:/config
-      - /srv/media/data:/data
-    networks:
-      - media
-    security_opt:
-      - no-new-privileges:true
-    logging: *default-logging
-
-  slskd:
-    image: slskd/slskd:0.26.1@sha256:588af49abc3088d639c8f1174d3bfad6e92c093a275a593140e3ac9311ebf6c4
-    restart: unless-stopped
-    user: "1000:994"
-    network_mode: service:gluetun
-    depends_on:
-      gluetun:
-        condition: service_healthy
-        restart: true
-    env_file:
-      - path: /srv/media/secrets/slskd.env
-        required: true
-    environment:
-      SLSKD_DOWNLOADS_DIR: /downloads/complete
-      SLSKD_INCOMPLETE_DIR: /downloads/incomplete
-      SLSKD_NO_HTTPS: "true"
-      SLSKD_REMOTE_CONFIGURATION: "false"
-      SLSKD_SHARED_DIR: "[Music]/music"
-      SLSKD_UMASK: "002"
-      # Native Gluetun integration: slskd polls the control server and takes
-      # the first forwarded port, delaying the Soulseek login until the VPN
-      # and port are ready. qBittorrent gets the second port via port-sync.
-      SLSKD_VPN: "true"
-      SLSKD_VPN_PORT_FORWARDING: "true"
-      SLSKD_VPN_GLUETUN_URL: http://127.0.0.1:8000
-    volumes:
-      - /srv/media/appdata/slskd:/app
-      - /srv/media/data/soulseek:/downloads
-      - /srv/media/data/library/music:/music:ro
-    security_opt:
-      - no-new-privileges:true
-    logging: *default-logging
-
-  soularr:
-    image: ghcr.io/mrusse/soularr:1.2.2@sha256:c4f97924fabfce4e0de539d821ea7d20519b95c4815a707bacfc9d7212597f20
-    restart: unless-stopped
-    user: "1000:994"
-    depends_on:
-      lidarr:
-        condition: service_started
-      slskd:
-        condition: service_healthy
-    environment:
-      SCRIPT_INTERVAL: "300"
-      TZ: Etc/UTC
-      WEBUI_ENABLED: "true"
-    ports:
-      - 127.0.0.1:8265:8265
-    volumes:
-      - /srv/media/appdata/soularr:/data
-      - /srv/media/data/soulseek/complete:/downloads
-    networks:
-      - media
-    security_opt:
-      - no-new-privileges:true
-    logging: *default-logging
-
   recyclarr:
     image: ghcr.io/recyclarr/recyclarr:8.8.0@sha256:b1fbb929ba718fdbdac2c1fc25b32b0ae916d7a5a0892c2068c9bfae6f1a9209
     restart: unless-stopped
@@ -220,26 +146,6 @@ services:
     read_only: true
     tmpfs:
       - /tmp:size=64m,mode=1777
-    security_opt:
-      - no-new-privileges:true
-    logging: *default-logging
-
-  navidrome:
-    image: deluan/navidrome:0.64.2@sha256:38dc2727bfcfd5ede290f8ada114fc90368146f265ae4701ddddbcbe2a44ee52
-    restart: unless-stopped
-    user: "1000:994"
-    environment:
-      ND_BACKUP_COUNT: "7"
-      ND_BACKUP_PATH: /data/backups
-      ND_BACKUP_SCHEDULE: "0 3 * * *"
-      TZ: Etc/UTC
-    ports:
-      - 127.0.0.1:4533:4533
-    volumes:
-      - /srv/media/appdata/navidrome:/data
-      - /srv/media/data/library/music:/music:ro
-    networks:
-      - media
     security_opt:
       - no-new-privileges:true
     logging: *default-logging
