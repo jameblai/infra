@@ -18,8 +18,6 @@ in
   home.packages = with llmAgents; [
     claude-code
     codex
-    grok
-    muse-code
     opencode2
   ];
 

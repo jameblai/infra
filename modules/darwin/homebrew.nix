@@ -12,7 +12,6 @@
       "affinity-designer"
       "affinity-photo"
       "affinity-publisher"
-      "basictex"
       "claude"
       "cleanshot"
       "cursor"
