@@ -46,6 +46,8 @@ write_files:
       GRUB_TIMEOUT=5
 runcmd:
   - [systemctl, enable, --now, qemu-guest-agent]
+  # macOS SSH clients send LC_CTYPE=en_US.UTF-8; the cloud image only has C.UTF-8.
+  - [sh, -ec, 'sed -i "s/^# *en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/" /etc/locale.gen; locale-gen']
   - [sh, -ec, 'curl -fsSL https://tailscale.com/install.sh -o /run/install-tailscale.sh; sh /run/install-tailscale.sh']
   - [ufw, default, deny, incoming]
   - [ufw, default, allow, outgoing]

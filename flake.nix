@@ -1,76 +1,17 @@
 {
-  description = "James Blair's macOS and NixOS configurations";
+  description = "James Blair's NixOS configuration for ardelia";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    nix-darwin = {
-      url = "github:nix-darwin/nix-darwin/master";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    home-manager = {
-      url = "github:nix-community/home-manager/master";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    nix-homebrew.url = "github:zhaofengli-wip/nix-homebrew";
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/3";
-    # Daily-updated coding-agent binaries. Leave nixpkgs unfollowed so we
-    # get Numtide's pin and binary cache instead of rebuilding against ours.
-    llm-agents.url = "github:numtide/llm-agents.nix";
   };
 
   outputs =
+    { determinate, nixpkgs, ... }:
     {
-      nix-darwin,
-      home-manager,
-      nix-homebrew,
-      determinate,
-      nixpkgs,
-      llm-agents,
-      ...
-    }:
-    let
-      username = "jamesblair";
-      mkHomeManager =
-        {
-          system,
-          platformHomeModules ? [ ],
-        }:
-        {
-          home-manager = {
-            useGlobalPkgs = true;
-            useUserPackages = true;
-            backupFileExtension = "hm-backup";
-            extraSpecialArgs = {
-              inherit username platformHomeModules;
-              llmAgents = llm-agents.packages.${system};
-            };
-            users.${username} = import ./modules/home;
-          };
-        };
-    in
-    {
-      darwinConfigurations.perlica = nix-darwin.lib.darwinSystem {
-        system = "aarch64-darwin";
-        specialArgs = { inherit username; };
-        modules = [
-          ./hosts/perlica
-          nix-homebrew.darwinModules.nix-homebrew
-          {
-            nix-homebrew = {
-              enable = true;
-              user = username;
-              enableRosetta = false;
-              autoMigrate = true;
-            };
-          }
-          home-manager.darwinModules.home-manager
-          (mkHomeManager { system = "aarch64-darwin"; })
-        ];
-      };
-
       nixosConfigurations.ardelia = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
-        specialArgs = { inherit username; };
+        specialArgs.username = "jamesblair";
         modules = [
           ./hosts/ardelia
           determinate.nixosModules.default

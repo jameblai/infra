@@ -11,7 +11,6 @@ users:
     gecos: James Blair
     groups: [sudo, uoacys]
     shell: /bin/bash
-    # No password in the seed. Set one through the guest agent; see README.md.
     lock_passwd: true
     ssh_authorized_keys:
       - ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBIDI1K+yns/mo4n9MX3/tTDW5Vhvpo9+gs9gvA698jQ7UswoVua6F3kdR5zf/Y7qK/CnTnboxzjuIufOETP1Y9c= james@blair.nz
@@ -41,7 +40,6 @@ write_files:
     content: |
       APT::Periodic::Update-Package-Lists "1";
       APT::Periodic::Unattended-Upgrade "1";
-  # Docker Release (CE deb), fingerprint 9DC8 5822 9FC7 DD38 854A E2D8 8D81 803C 0EBF CD88.
   - path: /etc/apt/keyrings/docker.asc
     permissions: '0644'
     content: |

@@ -30,7 +30,6 @@ if ! virsh net-info default | awk '$1 == "Active:" && $2 == "yes" { active=1 } E
   echo 'Start the default libvirt network before creating tsuzuri.' >&2
   exit 1
 fi
-# Use generic: Debian currently does not publish genericcloud in every release.
 image=debian-13-generic-amd64.qcow2
 image_url=https://cloud.debian.org/images/cloud/trixie/latest
 work_dir=$(mktemp -d)
@@ -60,4 +59,4 @@ virt-install --name tsuzuri \
   --disk "path=$seed,device=cdrom,readonly=on" \
   --autostart --noautoconsole
 
-echo 'tsuzuri is booting. Follow hosts/tsuzuri/README.md to enroll Tailscale and verify isolation.'
+echo 'tsuzuri is booting. See README.md to enroll Tailscale.'
