@@ -49,7 +49,7 @@ seed=/var/lib/libvirt/boot/tsuzuri-seed.iso
 printf 'instance-id: tsuzuri\nlocal-hostname: tsuzuri\n' > "$work_dir/meta-data"
 cloud-localds "$seed" "$script_dir/user-data.yaml" "$work_dir/meta-data"
 virt-install --name tsuzuri \
-  --memory 12288 --vcpus 8 --cpu host-passthrough \
+  --memory 20480 --vcpus 8 --cpu host-passthrough \
   --osinfo debian13 --boot uefi --import \
   --disk "path=$disk,format=qcow2,bus=virtio,discard=unmap" \
   --network network=default,model=virtio,filterref.filter=tsuzuri-isolation \
