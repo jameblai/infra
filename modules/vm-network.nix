@@ -12,8 +12,8 @@
     script = ''
       set -e
       virsh --connect qemu:///system nwfilter-define ${./vm-isolation.xml}
-      virsh --connect qemu:///system nwfilter-define ${../../hosts/tsuzuri/network-filter.xml}
-      virsh --connect qemu:///system nwfilter-define ${../../hosts/uoacys/network-filter.xml}
+      virsh --connect qemu:///system nwfilter-define ${../hosts/tsuzuri/network-filter.xml}
+      virsh --connect qemu:///system nwfilter-define ${../hosts/uoacys/network-filter.xml}
     '';
     serviceConfig = {
       Type = "oneshot";

@@ -2,11 +2,11 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ../../modules/nixos/common.nix
-    ../../modules/nixos/vm-network.nix
-    ../../modules/nixos/media.nix
-    ../../modules/nixos/tailscale-serve.nix
-    ../../modules/nixos/rex.nix
+    ../../modules/common.nix
+    ../../modules/vm-network.nix
+    ../../modules/media.nix
+    ../../modules/tailscale-serve.nix
+    ../../modules/rex.nix
   ];
 
   networking = {
