@@ -26,11 +26,9 @@ services:
       SERVER_COUNTRIES: New Zealand
       SERVER_CITIES: Auckland
       VPN_PORT_FORWARDING: "on"
-      FIREWALL: "on"
       FIREWALL_INPUT_PORTS: "8080"
       TZ: Etc/UTC
       VPN_TYPE: wireguard
-      VPN_PORT_FORWARDING_PORTS_COUNT: "1"
       HTTP_CONTROL_SERVER_ADDRESS: 127.0.0.1:8000
       HTTP_CONTROL_SERVER_AUTH_CONFIG_FILEPATH: /gluetun/auth/config.toml
     ports:
@@ -52,9 +50,7 @@ services:
       gluetun:
         condition: service_healthy
         restart: true
-    environment:
-      <<: *linuxserver-environment
-      WEBUI_PORT: "8080"
+    environment: *linuxserver-environment
     volumes:
       - /srv/media/appdata/qbittorrent:/config
       - /srv/media/data/torrents:/data/torrents

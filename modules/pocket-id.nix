@@ -1,7 +1,6 @@
 { config, ... }:
 let
   pocketIdHost = "id.blair.nz";
-  pocketIdPort = 1411;
 in
 {
   sops.secrets.pocket-id-encryption-key = {
@@ -19,7 +18,6 @@ in
     settings = {
       APP_URL = "https://${pocketIdHost}";
       HOST = "127.0.0.1";
-      PORT = pocketIdPort;
       ACTORS_HOST = "127.0.0.1";
       DB_CONNECTION_STRING = "${config.services.pocket-id.dataDir}/pocket-id.db";
       TRUST_PROXY = true;
@@ -36,7 +34,7 @@ in
     locations."^~ /setup".extraConfig = "return 404;";
     locations."^~ /api/signup/setup".extraConfig = "return 404;";
     locations."/" = {
-      proxyPass = "http://127.0.0.1:${toString pocketIdPort}";
+      proxyPass = "http://127.0.0.1:1411";
       extraConfig = ''
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
