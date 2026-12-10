@@ -27,23 +27,19 @@ in
     };
   };
 
-  systemd.services.jellyfin = {
-    after = [ "media.service" ];
-    unitConfig.ConditionPathExists = "${jellyfin.dataDir}/data/jellyfin.db";
-    serviceConfig = {
-      ProtectHome = true;
-      ProtectSystem = lib.mkForce "strict";
-      SupplementaryGroups = [ "render" ];
-      ExecStart = lib.mkForce "${lib.getExe jellyfin.package} --datadir /config --configdir /config/config --cachedir /cache --logdir /config/log";
-      ReadWritePaths = [ jellyfinState ];
-      BindPaths = [
-        "${jellyfin.dataDir}:/config"
-        "${jellyfin.cacheDir}:/cache"
-      ];
-      BindReadOnlyPaths = [
-        "${jellyfinNetworkConfig}:/config/config/network.xml"
-        "/srv/media/data/library:/data/library"
-      ];
-    };
+  systemd.services.jellyfin.serviceConfig = {
+    ProtectHome = true;
+    ProtectSystem = lib.mkForce "strict";
+    SupplementaryGroups = [ "render" ];
+    ExecStart = lib.mkForce "${lib.getExe jellyfin.package} --datadir /config --configdir /config/config --cachedir /cache --logdir /config/log";
+    ReadWritePaths = [ jellyfinState ];
+    BindPaths = [
+      "${jellyfin.dataDir}:/config"
+      "${jellyfin.cacheDir}:/cache"
+    ];
+    BindReadOnlyPaths = [
+      "${jellyfinNetworkConfig}:/config/config/network.xml"
+      "/srv/media/data/library:/data/library"
+    ];
   };
 }

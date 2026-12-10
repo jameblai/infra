@@ -46,6 +46,6 @@ must be off. With a reachable control server reporting no ports, port-sync
 should bind qBittorrent to `lo`. If the control server is unreachable,
 port-sync holds the last settings; Gluetun's firewall remains the leak barrier.
 
-Repeat after restarting Gluetun and after a host reboot. Verify Sonarr and
-Radarr reconnect, the forwarded port reconverges without manual changes, and
-the Web UIs are still reachable only on the tailnet.
+Repeat after `systemctl restart media.service` and after a host reboot. Verify
+Sonarr and Radarr reconnect, the forwarded port reconverges without manual
+changes, and the Web UIs are still reachable only on the tailnet.

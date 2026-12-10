@@ -44,12 +44,10 @@ changes before letting `recyclarr.timer` apply them. As root on ardelia:
 systemd-run --wait --pipe -p User=jamesblair -p Group=media \
   -p EnvironmentFile=/run/secrets/recyclarr.env \
   -E RECYCLARR_CONFIG_DIR=/srv/media/appdata/recyclarr \
-  -E RECYCLARR_DATA_DIR=/srv/media/appdata/recyclarr \
   recyclarr sync sonarr --preview --config /etc/recyclarr/recyclarr.yml
 
 systemd-run --wait --pipe -p User=jamesblair -p Group=media \
   -p EnvironmentFile=/run/secrets/recyclarr.env \
   -E RECYCLARR_CONFIG_DIR=/srv/media/appdata/recyclarr \
-  -E RECYCLARR_DATA_DIR=/srv/media/appdata/recyclarr \
   recyclarr sync radarr --preview --config /etc/recyclarr/recyclarr.yml
 ```

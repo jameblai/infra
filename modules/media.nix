@@ -33,7 +33,11 @@ in
     ++ dirs "0770" [
       "appdata"
       "appdata/gluetun"
+      "appdata/prowlarr"
       "appdata/qbittorrent"
+      "appdata/radarr"
+      "appdata/recyclarr"
+      "appdata/sonarr"
     ]
     ++ dirs "2775" [
       "data/library/movies"
@@ -73,11 +77,7 @@ in
     description = "Media apps via Tailscale Serve";
     wantedBy = [ "multi-user.target" ];
     requires = [ "tailscaled.service" ];
-    wants = [ "media.service" ];
-    after = [
-      "tailscaled.service"
-      "media.service"
-    ];
+    after = [ "tailscaled.service" ];
     serviceConfig = {
       Type = "oneshot";
       RemainAfterExit = true;
