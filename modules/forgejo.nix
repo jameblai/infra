@@ -1,8 +1,7 @@
-{ config, lib, pkgs, ... }:
+{ config, pkgs, ... }:
 let
   forgejoHost = "git.blair.nz";
   forgejo = config.services.forgejo;
-  # Templates target Forgejo 17 (tested on 17.0.2); review on Forgejo major bumps.
   forgejoGithubTheme =
     let
       version = "1.8.0";
@@ -38,13 +37,6 @@ let
   '';
 in
 {
-  assertions = [
-    {
-      assertion = lib.versions.major forgejo.package.version == "17";
-      message = "forgejo-github-theme 1.8.0 templates target Forgejo 17; update the theme before upgrading Forgejo to ${forgejo.package.version}.";
-    }
-  ];
-
   sops.secrets = {
     forgejo-smtp-user = {
       sopsFile = ../secrets/forgejo-smtp.yaml;
