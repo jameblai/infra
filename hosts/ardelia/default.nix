@@ -2,6 +2,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ../../modules/backup.nix
     ../../modules/media.nix
   ];
 
@@ -9,6 +10,9 @@
     hostName = "ardelia";
     networkmanager.enable = true;
   };
+
+  time.timeZone = "Pacific/Auckland";
+  sops.age.keyFile = "/var/lib/sops-nix/key.txt";
 
   boot = {
     loader = {

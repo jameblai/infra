@@ -20,10 +20,12 @@ services:
       - NET_ADMIN
     devices:
       - /dev/net/tun:/dev/net/tun
-    env_file:
-      - path: /srv/media/secrets/vpn.env
-        required: true
+    env_file: /run/secrets/vpn.env
     environment:
+      VPN_SERVICE_PROVIDER: protonvpn
+      SERVER_COUNTRIES: New Zealand
+      SERVER_CITIES: Auckland
+      VPN_PORT_FORWARDING: "on"
       FIREWALL: "on"
       FIREWALL_INPUT_PORTS: "8080"
       TZ: Etc/UTC
@@ -128,12 +130,12 @@ services:
     image: ghcr.io/recyclarr/recyclarr:8.8.1@sha256:3e9c41b9ec29bbf65fe846864058730d321a21f7695d8c0d9437b73e34d50ad9
     restart: unless-stopped
     user: "1000:994"
+    env_file: /run/secrets/recyclarr.env
     environment:
       CRON_SCHEDULE: "0 4 * * 0"
     volumes:
       - /srv/media/appdata/recyclarr:/config
       - ./recyclarr.yml:/config/recyclarr.yml:ro
-      - /srv/media/secrets/recyclarr.yml:/config/secrets.yml:ro
     networks:
       - media
     read_only: true

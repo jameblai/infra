@@ -2,6 +2,7 @@
 let
   docker = "${config.virtualisation.docker.package}/bin/docker";
   tailscale = "${config.services.tailscale.package}/bin/tailscale";
+  up = "${docker} compose -f ${../media}/compose.yaml up --detach --remove-orphans";
   root = "/srv/media";
   dirs =
     mode: paths: map (path: "d ${root}/${path} ${mode} jamesblair media -") paths;
@@ -21,7 +22,6 @@ in
 
   systemd.tmpfiles.rules =
     dirs "0750" [ "" ]
-    ++ dirs "0700" [ "secrets" ]
     ++ dirs "0770" [
       "appdata"
       "appdata/gluetun"
@@ -40,6 +40,19 @@ in
       "data/torrents/tv"
     ];
 
+  sops.secrets = {
+    "vpn.env" = {
+      sopsFile = ../secrets/vpn.env;
+      format = "dotenv";
+      reloadUnits = [ "media.service" ];
+    };
+    "recyclarr.env" = {
+      sopsFile = ../secrets/recyclarr.env;
+      format = "dotenv";
+      reloadUnits = [ "media.service" ];
+    };
+  };
+
   systemd.services.media = {
     description = "Media Docker Compose stack";
     wantedBy = [ "multi-user.target" ];
@@ -49,12 +62,13 @@ in
       "docker.service"
       "network-online.target"
     ];
+    reloadIfChanged = true;
     serviceConfig = {
       Type = "oneshot";
       RemainAfterExit = true;
-      WorkingDirectory = "/home/jamesblair/media";
-      ExecStart = "${docker} compose up --detach --remove-orphans";
-      ExecStop = "${docker} compose down";
+      ExecStart = up;
+      ExecReload = up;
+      ExecStop = "${docker} compose -p media down";
       TimeoutStartSec = "30min";
     };
   };
