@@ -23,7 +23,16 @@ let
   };
 in
 {
-  virtualisation.docker.enable = true;
+  virtualisation.docker = {
+    enable = true;
+    daemon.settings = {
+      log-driver = "local";
+      log-opts = {
+        max-size = "10m";
+        max-file = "3";
+      };
+    };
+  };
 
   users.groups.media.gid = 994;
   users.users.jamesblair.extraGroups = [ "media" ];
@@ -33,7 +42,11 @@ in
     ++ dirs "0770" [
       "appdata"
       "appdata/gluetun"
+      "appdata/prowlarr"
       "appdata/qbittorrent"
+      "appdata/radarr"
+      "appdata/recyclarr"
+      "appdata/sonarr"
     ]
     ++ dirs "2775" [
       "data/library/movies"
@@ -73,11 +86,7 @@ in
     description = "Media apps via Tailscale Serve";
     wantedBy = [ "multi-user.target" ];
     requires = [ "tailscaled.service" ];
-    wants = [ "media.service" ];
-    after = [
-      "tailscaled.service"
-      "media.service"
-    ];
+    after = [ "tailscaled.service" ];
     serviceConfig = {
       Type = "oneshot";
       RemainAfterExit = true;

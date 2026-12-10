@@ -41,7 +41,7 @@ in
         ENABLE_INTERNAL_SIGNIN = false;
       };
       actions.ENABLED = false;
-      log.ENABLE_ACCESS_LOG = true;
+      log.LOGGER_ACCESS_MODE = "console";
     };
   };
 
@@ -49,6 +49,9 @@ in
     group = config.services.nginx.group;
     settings = {
       TARGET = "unix://${forgejoRouterSocket}";
+      REDIRECT_DOMAINS = forgejoHost;
+      OG_PASSTHROUGH = true;
+      SERVE_ROBOTS_TXT = true;
       XFF_STRIP_PRIVATE = false;
     };
   };

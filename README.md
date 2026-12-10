@@ -4,7 +4,12 @@ Infrastructure for ardelia.
 
 ## Services
 
-- Forgejo (`git.blair.nz`) with Pocket ID (`id.blair.nz`)
-- Jellyfin, Prowlarr, qBittorrent, Radarr and Sonarr
-- asobi (Minecraft)
+- Forgejo ([git.blair.nz](https://git.blair.nz))
+- Pocket ID ([id.blair.nz](https://id.blair.nz))
+- Jellyfin
+- Prowlarr
+- qBittorrent
+- Radarr
+- Sonarr
+- asobi
 - tsuzuri
