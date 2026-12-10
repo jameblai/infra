@@ -16,7 +16,6 @@
     };
   };
 
-  # WAN TCP 443 -> 443. DNS-01 does not need a port 80 listener.
   networking.firewall.interfaces.eno1.allowedTCPPorts = [ 443 ];
 
   services.nginx = {
