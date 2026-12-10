@@ -30,8 +30,6 @@ in
     };
   };
 
-  networking.hosts."127.0.0.1" = [ pocketIdHost ];
-
   services.pocket-id = {
     enable = true;
     credentials = {
