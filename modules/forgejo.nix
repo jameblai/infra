@@ -1,7 +1,31 @@
-{ config, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 let
   forgejoHost = "git.blair.nz";
   forgejo = config.services.forgejo;
+  # Templates target Forgejo 17 (tested on 17.0.2); review on Forgejo major bumps.
+  forgejoGithubTheme =
+    let
+      version = "1.8.0";
+      baseUrl = "https://github.com/whereareiam/forgejo-github-theme/releases/download/${version}";
+      base = pkgs.fetchurl {
+        url = "${baseUrl}/theme-github-base.tar.gz";
+        hash = "sha256-EYgoZf9nodtIvWYxbxMAZpC1nZRfMSEekmXxuaSJBqw=";
+      };
+      templates = pkgs.fetchurl {
+        url = "${baseUrl}/theme-github-templates.tar.gz";
+        hash = "sha256-pPPyNojFY2xFGIU2ufcw6OPUnPlud54ZlmdXqmpsGzI=";
+      };
+      wording = pkgs.fetchurl {
+        url = "${baseUrl}/theme-github-wording.tar.gz";
+        hash = "sha256-7X6wkTp5CaQiAOhl/Axm3yKwltcSGmCGwZDZqzY2v0I=";
+      };
+    in
+    pkgs.runCommand "forgejo-github-theme-${version}" { } ''
+      mkdir -p "$out/public/assets/css"
+      tar -xzf "${templates}" -C "$out"
+      tar -xzf "${wording}" -C "$out"
+      tar -xzf "${base}" -C "$out/public/assets/css"
+    '';
   forgejoBackend = "127.0.0.1:${toString forgejo.settings.server.HTTP_PORT}";
   forgejoRouterSocket = "/run/nginx/forgejo-router.sock";
   forgejoProxyHeaders = clientAddress: ''
@@ -14,6 +38,13 @@ let
   '';
 in
 {
+  assertions = [
+    {
+      assertion = lib.versions.major forgejo.package.version == "17";
+      message = "forgejo-github-theme 1.8.0 templates target Forgejo 17; update the theme before upgrading Forgejo to ${forgejo.package.version}.";
+    }
+  ];
+
   sops.secrets = {
     forgejo-smtp-user = {
       sopsFile = ../secrets/forgejo-smtp.yaml;
@@ -52,6 +83,10 @@ in
         LANDING_PAGE = "explore";
       };
       "ui.meta".AUTHOR = "Forgejo";
+      ui = {
+        THEMES = "github-auto,github-light,github-dark,github-soft-dark";
+        DEFAULT_THEME = "github-auto";
+      };
       picture.DISABLE_GRAVATAR = true;
       other = {
         SHOW_FOOTER_VERSION = false;
@@ -78,6 +113,13 @@ in
       log.LOGGER_ACCESS_MODE = "console";
     };
   };
+
+  systemd.tmpfiles.rules = [
+    "L+ '${forgejo.customDir}/public' - - - - ${forgejoGithubTheme}/public"
+    "L+ '${forgejo.customDir}/templates' - - - - ${forgejoGithubTheme}/templates"
+  ];
+
+  systemd.services.forgejo.restartTriggers = [ forgejoGithubTheme ];
 
   services.anubis.instances.forgejo = {
     group = config.services.nginx.group;
