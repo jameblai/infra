@@ -9,7 +9,6 @@ in
     restartUnits = [ "pocket-id.service" ];
   };
 
-  # Forgejo reaches the same OIDC issuer without going through WAN hairpin NAT.
   networking.hosts."127.0.0.1" = [ pocketIdHost ];
 
   services.pocket-id = {
@@ -29,8 +28,6 @@ in
     enableACME = true;
     acmeRoot = null;
     onlySSL = true;
-    # The first admin is enrolled. Never expose unauthenticated setup, even if
-    # Pocket ID starts with a new database after an incomplete restore.
     locations."^~ /setup".extraConfig = "return 404;";
     locations."^~ /api/signup/setup".extraConfig = "return 404;";
     locations."/" = {

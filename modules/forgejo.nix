@@ -4,7 +4,6 @@ let
   forgejo = config.services.forgejo;
   forgejoBackend = "127.0.0.1:${toString forgejo.settings.server.HTTP_PORT}";
   forgejoRouterSocket = "/run/nginx/forgejo-router.sock";
-  # The outer nginx vhost replaces client-supplied forwarding headers.
   forgejoProxyHeaders = clientAddress: ''
     proxy_set_header Host $host;
     proxy_set_header X-Real-IP ${clientAddress};
@@ -15,7 +14,6 @@ let
   '';
 in
 {
-  # WAN TCP 22 -> 2222. Tailscale SSH is separate.
   networking.firewall.interfaces.eno1.allowedTCPPorts = [ 2222 ];
 
   services.forgejo = {
@@ -48,7 +46,6 @@ in
   };
 
   services.anubis.instances.forgejo = {
-    # nginx needs access to the group-writable Anubis Unix socket.
     group = config.services.nginx.group;
     settings = {
       TARGET = "unix://${forgejoRouterSocket}";
@@ -70,7 +67,6 @@ in
       '';
     };
     "forgejo-router" = {
-      # /run/nginx is accessible only to nginx and its group (including Anubis).
       listen = [{ addr = "unix:${forgejoRouterSocket}"; }];
       locations."/" = {
         proxyPass = "http://${forgejoBackend}";
