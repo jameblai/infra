@@ -2,12 +2,20 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ../../modules/backup.nix
     ../../modules/media.nix
   ];
 
   networking = {
     hostName = "ardelia";
     networkmanager.enable = true;
+  };
+
+  time.timeZone = "Pacific/Auckland";
+  sops = {
+    age.keyFile = "/var/lib/sops-nix/key.txt";
+    age.sshKeyPaths = [ ];
+    gnupg.sshKeyPaths = [ ];
   };
 
   boot = {
