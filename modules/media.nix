@@ -1,8 +1,18 @@
-{ config, ... }:
+{ config, lib, ... }:
 let
   docker = "${config.virtualisation.docker.package}/bin/docker";
   tailscale = "${config.services.tailscale.package}/bin/tailscale";
-  up = "${docker} compose -f ${../media}/compose.yaml up --detach --remove-orphans";
+  # Package only files Compose uses; documentation edits must not reload the stack.
+  mediaComposeSource = lib.fileset.toSource {
+    root = ../media;
+    fileset = lib.fileset.unions [
+      ../media/compose.yaml
+      ../media/gluetun/auth-config.toml
+      ../media/port-sync/qbit-port-sync.py
+      ../media/recyclarr.yml
+    ];
+  };
+  up = "${docker} compose -f ${mediaComposeSource}/compose.yaml up --detach --remove-orphans";
   root = "/srv/media";
   dirs =
     mode: paths: map (path: "d ${root}/${path} ${mode} jamesblair media -") paths;
