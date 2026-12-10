@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 let
   forgejoHost = "git.blair.nz";
   forgejo = config.services.forgejo;
@@ -31,6 +31,7 @@ in
 
   services.forgejo = {
     enable = true;
+    package = pkgs.forgejo;
     database.type = "sqlite3";
     secrets.mailer = {
       USER = config.sops.secrets.forgejo-smtp-user.path;
