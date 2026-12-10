@@ -36,7 +36,7 @@ services:
       PUID: "1000"
       PGID: "994"
       UMASK: "002"
-      TZ: Etc/UTC
+      TZ: Pacific/Auckland
     volumes:
       - /srv/media/appdata/qbittorrent:/config
       - /srv/media/data/torrents:/data/torrents

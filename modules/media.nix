@@ -10,7 +10,7 @@ let
       ../media/port-sync/qbit-port-sync.py
     ];
   };
-  up = "${docker} compose -f ${mediaComposeSource}/compose.yaml up --detach --remove-orphans";
+  up = "${docker} compose -f ${mediaComposeSource}/compose.yaml up --detach --remove-orphans --wait --wait-timeout 300";
   root = "/srv/media";
   dirs =
     mode: paths: map (path: "d ${root}/${path} ${mode} jamesblair media -") paths;
@@ -25,6 +25,13 @@ in
 {
   virtualisation.docker = {
     enable = true;
+    autoPrune = {
+      enable = true;
+      flags = [
+        "--all"
+        "--filter=until=168h"
+      ];
+    };
     daemon.settings = {
       log-driver = "local";
       log-opts = {
