@@ -29,17 +29,24 @@ in
       "/srv/media/appdata/jellyfin/cache"
     ];
     backupPrepareCommand = ''
-      find /srv/media/appdata -name '*.db' ! -name logs.db -exec ${pkgs.sqlite}/bin/sqlite3 {} ".backup '{}.bak'" \;
+      set -euo pipefail
+      umask 077
+
+      install -d -m 0700 '${sqliteBackupDir}'
 
       backup_sqlite() (
-        install -d -m 0700 '${sqliteBackupDir}' || exit 1
-        sqlite_backup=$(mktemp '${sqliteBackupDir}/backup.XXXXXX') || exit 1
+        sqlite_backup=$(mktemp '${sqliteBackupDir}/backup.XXXXXX')
         trap 'rm -f -- "$sqlite_backup"' EXIT
-        ${pkgs.sqlite}/bin/sqlite3 -readonly "$1" ".backup '$sqlite_backup'" || exit 1
+        ${pkgs.sqlite}/bin/sqlite3 -readonly "$1" ".backup '$sqlite_backup'"
         mv -fT -- "$sqlite_backup" "$2"
       )
-      backup_sqlite '${forgejo.database.path}' '${sqliteBackupDir}/forgejo.db.bak' || exit 1
-      backup_sqlite '${pocketId.settings.DB_CONNECTION_STRING}' '${sqliteBackupDir}/pocket-id.db.bak' || exit 1
+
+      find /srv/media/appdata -name '*.db' ! -name logs.db -print0 | while IFS= read -r -d "" db; do
+        backup_sqlite "$db" "$db.bak"
+      done
+
+      backup_sqlite '${forgejo.database.path}' '${sqliteBackupDir}/forgejo.db.bak'
+      backup_sqlite '${pocketId.settings.DB_CONNECTION_STRING}' '${sqliteBackupDir}/pocket-id.db.bak'
     '';
     backupCleanupCommand = ''
       ${pkgs.curl}/bin/curl -fsS -m 10 "$HEALTHCHECK_URL$([ "$SERVICE_RESULT" = success ] || echo /fail)"
