@@ -8,7 +8,6 @@ let
       ../media/compose.yaml
       ../media/gluetun/auth-config.toml
       ../media/port-sync/qbit-port-sync.py
-      ../media/recyclarr.yml
     ];
   };
   up = "${docker} compose -f ${mediaComposeSource}/compose.yaml up --detach --remove-orphans";
@@ -34,10 +33,7 @@ in
     ++ dirs "0770" [
       "appdata"
       "appdata/gluetun"
-      "appdata/prowlarr"
       "appdata/qbittorrent"
-      "appdata/radarr"
-      "appdata/sonarr"
     ]
     ++ dirs "2775" [
       "data/library/movies"
@@ -47,17 +43,10 @@ in
       "data/torrents/tv"
     ];
 
-  sops.secrets = {
-    "vpn.env" = {
-      sopsFile = ../secrets/vpn.env;
-      format = "dotenv";
-      reloadUnits = [ "media.service" ];
-    };
-    "recyclarr.env" = {
-      sopsFile = ../secrets/recyclarr.env;
-      format = "dotenv";
-      reloadUnits = [ "media.service" ];
-    };
+  sops.secrets."vpn.env" = {
+    sopsFile = ../secrets/vpn.env;
+    format = "dotenv";
+    reloadUnits = [ "media.service" ];
   };
 
   systemd.services.media = {
