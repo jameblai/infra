@@ -3,7 +3,6 @@
   <filterref filter='clean-traffic'>
     <parameter name='CTRL_IP_LEARNING' value='dhcp'/>
   </filterref>
-  <!-- Run after anti-spoofing checks, before clean-traffic accepts IPv4. -->
   <rule action='accept' direction='out' priority='-690'>
     <ip dstipaddr='192.168.122.1' protocol='udp' dstportstart='53'/>
   </rule>
@@ -28,7 +27,6 @@
   <rule action='drop' direction='out' priority='-675'>
     <ip dstipaddr='169.254.0.0' dstipmask='16'/>
   </rule>
-  <!-- The default NAT network is IPv4-only. Block alternate IPv6 paths. -->
   <rule action='drop' direction='out' priority='-675'>
     <mac protocolid='ipv6'/>
   </rule>

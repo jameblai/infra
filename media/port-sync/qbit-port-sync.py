@@ -1,26 +1,4 @@
 #!/usr/bin/env python3
-"""Keep qBittorrent's listen port synced to Gluetun's forwarded port.
-
-Gluetun requests VPN_PORT_FORWARDING_PORTS_COUNT ports from the provider
-(currently 1 on ProtonVPN), and this script assigns qBittorrent that port
-(PORT_INDEX=0).
-
-Loop, every POLL_INTERVAL seconds:
-  1. GET Gluetun's /v1/portforward and pick ports[PORT_INDEX].
-  2. GET qBittorrent's /api/v2/app/preferences and compare listen_port.
-  3. POST /api/v2/app/setPreferences when they differ.
-
-Fail-closed behavior (mirrors the old VPN_PORT_FORWARDING_DOWN_COMMAND):
-when Gluetun reports no usable ports, qBittorrent is bound to loopback with
-listen_port 0 until a port is available again.
-
-qBittorrent authentication relies on "Bypass authentication for clients on
-localhost" (no credentials needed from inside Gluetun's network namespace).
-
-Only the standard library is used. Never exits on transient errors; every
-iteration is independent so the script reconverges after restarts, reconnects
-and port rotations.
-"""
 
 import json
 import sys
@@ -56,9 +34,6 @@ def http_post_form(url, fields):
 
 
 def read_forwarded_port():
-    """Return the assigned forwarded port, 0 when qBittorrent should fail
-    closed (no usable ports at all), or None when state should be held
-    (Gluetun unreachable, or fewer ports than PORT_INDEX needs)."""
     try:
         body = http_get_json(f"{GTN_URL}/v1/portforward")
     except Exception as exc:
@@ -92,8 +67,6 @@ def read_qbit_preferences():
 
 
 def apply_qbit_port(port):
-    """Push a listen port to qBittorrent. Port 0 + lo interface means
-    fail-closed (no inbound port, bound to loopback)."""
     payload = {
         "listen_port": port,
         "current_network_interface": QBIT_IFACE if port else "lo",

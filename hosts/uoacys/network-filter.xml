@@ -1,4 +1,0 @@
-<filter name='uoacys-isolation' chain='root'>
-  <uuid>5b98843d-c46b-52c8-a243-b2fc9ead0658</uuid>
-  <filterref filter='vm-isolation'/>
-</filter>

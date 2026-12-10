@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Create tsuzuri on ardelia. Refuse to replace existing domains or disks.
 set -euo pipefail
 
 if [[ ${1:-} == --help ]]; then
@@ -41,8 +40,7 @@ curl -fsSL --retry 3 "$image_url/SHA512SUMS" -o "$work_dir/SHA512SUMS"
   awk -v image="$image" '$2 == image' SHA512SUMS > image.sha512
   sha512sum --check --strict image.sha512
 )
-mkdir -p /var/lib/libvirt/images
-# Thin disk with no backing file; discard can release unused host storage.
+mkdir -p /var/lib/libvirt/images /var/lib/libvirt/boot
 qemu-img convert -f qcow2 -O qcow2 "$work_dir/$image" "$disk"
 qemu-img resize "$disk" 100G
 seed=/var/lib/libvirt/boot/tsuzuri-seed.iso
@@ -59,4 +57,4 @@ virt-install --name tsuzuri \
   --disk "path=$seed,device=cdrom,readonly=on" \
   --autostart --noautoconsole
 
-echo 'tsuzuri is booting. See README.md to enroll Tailscale.'
+echo 'tsuzuri is booting.'
