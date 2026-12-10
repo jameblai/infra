@@ -61,6 +61,10 @@ in
       enableACME = true;
       acmeRoot = null;
       onlySSL = true;
+      extraConfig = ''
+        limit_req zone=general burst=60 nodelay;
+        limit_conn conn_per_ip 30;
+      '';
       locations."/".extraConfig = ''
         ${forgejoProxyHeaders "$remote_addr"}
         proxy_set_header X-TLS-SNI-Name $ssl_server_name;
