@@ -6,18 +6,18 @@ sonarr:
       type: anime
 
     quality_profiles:
-      - trash_id: 20e0fc959f1f1704bed501f23bdae76f # [Anime] Remux-1080p
+      - trash_id: 20e0fc959f1f1704bed501f23bdae76f
         reset_unmatched_scores:
           enabled: true
 
     custom_formats:
       - trash_ids:
-          - 418f50b10f1907201b6cfdf881f467b7 # Anime Dual Audio
+          - 418f50b10f1907201b6cfdf881f467b7
         assign_scores_to:
           - trash_id: 20e0fc959f1f1704bed501f23bdae76f
             score: 101
       - trash_ids:
-          - 026d5aadd1a6b4e550b134cb6c72b3ca # Uncensored
+          - 026d5aadd1a6b4e550b134cb6c72b3ca
         assign_scores_to:
           - trash_id: 20e0fc959f1f1704bed501f23bdae76f
             score: 10
@@ -38,18 +38,18 @@ radarr:
       type: anime
 
     quality_profiles:
-      - trash_id: 722b624f9af1e492284c4bc842153a38 # [Anime] Remux-1080p
+      - trash_id: 722b624f9af1e492284c4bc842153a38
         reset_unmatched_scores:
           enabled: true
 
     custom_formats:
       - trash_ids:
-          - 4a3b087eea2ce012fcc1ce319259a3be # Anime Dual Audio
+          - 4a3b087eea2ce012fcc1ce319259a3be
         assign_scores_to:
           - trash_id: 722b624f9af1e492284c4bc842153a38
             score: 101
       - trash_ids:
-          - 064af5f084a0a24458cc8ecd3220f93f # Uncensored
+          - 064af5f084a0a24458cc8ecd3220f93f
         assign_scores_to:
           - trash_id: 722b624f9af1e492284c4bc842153a38
             score: 10

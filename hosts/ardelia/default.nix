@@ -48,7 +48,6 @@
       user = "jamesblair";
       group = "users";
       socketMode = "0600";
-      # Embedded tsnet node; sign it in with the link from `journalctl -u rex`.
       tailscale = {
         enable = true;
         hostname = "ardelia-rex";

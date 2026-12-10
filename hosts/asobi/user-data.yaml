@@ -14,8 +14,6 @@ users:
     lock_passwd: true
     ssh_authorized_keys:
       - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIDO5CzRLd9rWVVnYr8NFmH3U3BL7msNLrdKtPVSY6I2KAAAABHNzaDo= james@blair.nz
-      # Retired Secretive key. Remove once Secretive is uninstalled from perlica.
-      - ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBIDI1K+yns/mo4n9MX3/tTDW5Vhvpo9+gs9gvA698jQ7UswoVua6F3kdR5zf/Y7qK/CnTnboxzjuIufOETP1Y9c= james@blair.nz
 package_update: true
 packages:
   - ca-certificates
@@ -149,7 +147,6 @@ write_files:
       GRUB_TIMEOUT=5
 runcmd:
   - [systemctl, enable, --now, qemu-guest-agent]
-  # macOS SSH clients send LC_CTYPE=en_US.UTF-8; the cloud image only has C.UTF-8.
   - [sh, -ec, 'sed -i "s/^# *en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/" /etc/locale.gen; locale-gen']
   - [sh, -ec, 'curl -fsSL https://tailscale.com/install.sh -o /run/install-tailscale.sh; sh /run/install-tailscale.sh']
   - [ufw, default, deny, incoming]

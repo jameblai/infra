@@ -40,7 +40,6 @@ qemu-img resize "$disk" 50G
 seed=/var/lib/libvirt/boot/asobi-seed.iso
 printf 'instance-id: asobi\nlocal-hostname: asobi\n' > "$work_dir/meta-data"
 cloud-localds "$seed" "$script_dir/user-data.yaml" "$work_dir/meta-data"
-# Ardelia and asobi cannot reach each other over macvtap; admin goes through Tailscale.
 virt-install --name asobi \
   --memory 6144 --vcpus 4 --cpu host-passthrough \
   --osinfo debian13 --boot uefi --import \
@@ -52,4 +51,4 @@ virt-install --name asobi \
   --disk "path=$seed,device=cdrom,readonly=on" \
   --autostart --noautoconsole
 
-echo 'asobi is booting. See README.md to set its password and enroll Tailscale.'
+echo 'asobi is booting.'

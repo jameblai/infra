@@ -28,11 +28,7 @@ services:
       FIREWALL_INPUT_PORTS: "8080"
       TZ: Etc/UTC
       VPN_TYPE: wireguard
-      # One forwarded port; port-sync assigns it to qBittorrent (see guides).
       VPN_PORT_FORWARDING_PORTS_COUNT: "1"
-      # Control server is consumed from inside this network namespace only
-      # (port-sync). Bound to loopback; least-privilege auth roles
-      # come from the mounted config file.
       HTTP_CONTROL_SERVER_ADDRESS: 127.0.0.1:8000
       HTTP_CONTROL_SERVER_AUTH_CONFIG_FILEPATH: /gluetun/auth/config.toml
     ports:
@@ -66,9 +62,6 @@ services:
     logging: *default-logging
 
   port-sync:
-    # Reconciles qBittorrent's listen port with Gluetun's forwarded port.
-    # Stock image; the
-    # sync logic is the mounted repo script, stdlib only.
     image: python:3.15-alpine3.24@sha256:0f9552bb28711333da16915ec146f5e6bb44a7fdac9ced15dc17c2e0206346dd
     restart: unless-stopped
     user: "1000:994"

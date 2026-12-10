@@ -5,8 +5,6 @@ let
   root = "/srv/media";
   dirs =
     mode: paths: map (path: "d ${root}/${path} ${mode} jamesblair media -") paths;
-  # Each app is served at https://<name>.<tailnet>.ts.net; approve new
-  # services in the Tailscale admin console.
   apps = {
     jellyfin = 8096;
     prowlarr = 9696;
@@ -74,7 +72,6 @@ in
       Type = "oneshot";
       RemainAfterExit = true;
       ExecStartPre = "${tailscale} wait --timeout=60s";
-      # `serve set-config` drops the HTTPS listener, so use the CLI.
       ExecStart = map (
         name: "${tailscale} serve --yes --service=svc:${name} --https=443 http://127.0.0.1:${toString apps.${name}}"
       ) (builtins.attrNames apps);
