@@ -50,6 +50,8 @@ in
     settings = {
       TARGET = "unix://${forgejoRouterSocket}";
       REDIRECT_DOMAINS = forgejoHost;
+      OG_PASSTHROUGH = true;
+      SERVE_ROBOTS_TXT = true;
       XFF_STRIP_PRIVATE = false;
     };
   };
