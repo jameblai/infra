@@ -6,7 +6,7 @@
   };
 
   services.restic.backups.nightly = {
-    repository = "s3:s3.ap-southeast-2.amazonaws.com/jameblai-ardelia-backups";
+    repository = "s3:s3.ap-southeast-2.amazonaws.com/ardelia-backups";
     environmentFile = config.sops.secrets."backup.env".path;
     initialize = true;
     paths = [ "/srv/media/appdata" ];
