@@ -141,29 +141,6 @@ services:
       - no-new-privileges:true
     logging: *default-logging
 
-  jellyfin:
-    image: ghcr.io/jellyfin/jellyfin:12.4@sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771
-    restart: unless-stopped
-    user: "1000:994"
-    group_add:
-      - "26"
-      - "303"
-    devices:
-      - /dev/dri:/dev/dri
-    environment:
-      TZ: Etc/UTC
-    ports:
-      - 127.0.0.1:8096:8096
-    volumes:
-      - /srv/media/appdata/jellyfin/config:/config
-      - /srv/media/appdata/jellyfin/cache:/cache
-      - /srv/media/data/library:/data/library:ro
-    networks:
-      - media
-    security_opt:
-      - no-new-privileges:true
-    logging: *default-logging
-
 networks:
   media:
     driver: bridge

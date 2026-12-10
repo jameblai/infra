@@ -4,6 +4,7 @@
     ./hardware-configuration.nix
     ../../modules/backup.nix
     ../../modules/forgejo.nix
+    ../../modules/jellyfin.nix
     ../../modules/pocket-id.nix
     ../../modules/public-ingress.nix
     ../../modules/media.nix

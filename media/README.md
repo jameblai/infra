@@ -1,6 +1,10 @@
 # Media
 
 On ardelia, `media.service` runs [Compose](compose.yaml) from the Nix store.
+Jellyfin runs as `jellyfin.service`, using the existing `/srv/media/appdata/jellyfin`
+state and a read-only mount at `/data/library`. Its loopback listener is managed
+in NixOS.
+
 Edit image pins in Git, deploy through NixOS, and run the
 [validation checklist](guides/07-validation.md). Before a database upgrade,
 back up appdata: reverting an image without restoring its matching database

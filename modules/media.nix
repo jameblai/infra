@@ -34,8 +34,6 @@ in
     ++ dirs "0770" [
       "appdata"
       "appdata/gluetun"
-      "appdata/jellyfin/cache"
-      "appdata/jellyfin/config"
       "appdata/prowlarr"
       "appdata/qbittorrent"
       "appdata/radarr"
