@@ -24,6 +24,25 @@
     recommendedTlsSettings = true;
     clientMaxBodySize = "100m";
     defaultListenAddresses = [ "0.0.0.0" ];
+    commonHttpConfig = ''
+      geo $rate_limit_exempt {
+        default 0;
+        127.0.0.1/32 1;
+        ::1/128 1;
+      }
+
+      map $rate_limit_exempt $limit_key {
+        0 $binary_remote_addr;
+        1 "";
+      }
+
+      limit_req_zone  $limit_key zone=general:10m rate=10r/s;
+      limit_req_zone  $limit_key zone=auth:10m    rate=2r/s;
+      limit_conn_zone $limit_key zone=conn_per_ip:10m;
+
+      limit_req_status  429;
+      limit_conn_status 429;
+    '';
     virtualHosts."reject-unknown-https" = {
       default = true;
       rejectSSL = true;
