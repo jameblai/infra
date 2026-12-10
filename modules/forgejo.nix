@@ -37,6 +37,7 @@ in
       PASSWD = config.sops.secrets.forgejo-smtp-password.path;
     };
     settings = {
+      DEFAULT.APP_NAME = "Forgejo";
       server = {
         DOMAIN = forgejoHost;
         ROOT_URL = "https://${forgejoHost}/";
@@ -47,6 +48,13 @@ in
         SSH_LISTEN_HOST = "0.0.0.0";
         SSH_LISTEN_PORT = 2222;
         SSH_PORT = 22;
+        LANDING_PAGE = "explore";
+      };
+      "ui.meta".AUTHOR = "Forgejo";
+      picture.DISABLE_GRAVATAR = true;
+      other = {
+        SHOW_FOOTER_VERSION = false;
+        SHOW_FOOTER_TEMPLATE_LOAD_TIME = false;
       };
       mailer = {
         ENABLED = true;
