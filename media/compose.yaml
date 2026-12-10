@@ -14,7 +14,7 @@ x-logging: &default-logging
 
 services:
   gluetun:
-    image: qmcgaw/gluetun@sha256:659a07992600128046b359406a2259700076a5ec226a289a1ddd626bb9471860
+    image: qmcgaw/gluetun@sha256:659a07992600128046b359406a2259700076a5ec226a289a1ddd626bb9471860 # master fe0d5d7
     restart: unless-stopped
     cap_add:
       - NET_ADMIN
