@@ -14,11 +14,28 @@ let
   '';
 in
 {
+  sops.secrets = {
+    forgejo-smtp-user = {
+      sopsFile = ../secrets/forgejo-smtp.yaml;
+      key = "user";
+      restartUnits = [ "forgejo.service" ];
+    };
+    forgejo-smtp-password = {
+      sopsFile = ../secrets/forgejo-smtp.yaml;
+      key = "password";
+      restartUnits = [ "forgejo.service" ];
+    };
+  };
+
   networking.firewall.interfaces.eno1.allowedTCPPorts = [ 2222 ];
 
   services.forgejo = {
     enable = true;
     database.type = "sqlite3";
+    secrets.mailer = {
+      USER = config.sops.secrets.forgejo-smtp-user.path;
+      PASSWD = config.sops.secrets.forgejo-smtp-password.path;
+    };
     settings = {
       server = {
         DOMAIN = forgejoHost;
@@ -31,6 +48,13 @@ in
         SSH_LISTEN_PORT = 2222;
         SSH_PORT = 22;
       };
+      mailer = {
+        ENABLED = true;
+        PROTOCOL = "smtps";
+        SMTP_ADDR = "email-smtp.ap-southeast-2.amazonaws.com";
+        SMTP_PORT = 465;
+        FROM = "Forgejo <git@blair.nz>";
+      };
       security = {
         REVERSE_PROXY_LIMIT = 1;
         REVERSE_PROXY_TRUSTED_PROXIES = "127.0.0.1/32";
@@ -39,6 +63,7 @@ in
       service = {
         DISABLE_REGISTRATION = true;
         ENABLE_INTERNAL_SIGNIN = false;
+        ENABLE_NOTIFY_MAIL = true;
       };
       actions.ENABLED = false;
       log.LOGGER_ACCESS_MODE = "console";
