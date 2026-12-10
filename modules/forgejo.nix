@@ -49,6 +49,7 @@ in
     group = config.services.nginx.group;
     settings = {
       TARGET = "unix://${forgejoRouterSocket}";
+      REDIRECT_DOMAINS = forgejoHost;
       XFF_STRIP_PRIVATE = false;
     };
   };
