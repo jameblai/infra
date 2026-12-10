@@ -3,17 +3,33 @@ let
   pocketIdHost = "id.blair.nz";
 in
 {
-  sops.secrets.pocket-id-encryption-key = {
-    sopsFile = ../secrets/pocket-id-encryption-key;
-    format = "binary";
-    restartUnits = [ "pocket-id.service" ];
+  sops.secrets = {
+    pocket-id-encryption-key = {
+      sopsFile = ../secrets/pocket-id-encryption-key;
+      format = "binary";
+      restartUnits = [ "pocket-id.service" ];
+    };
+    pocket-id-smtp-user = {
+      sopsFile = ../secrets/pocket-id-smtp.yaml;
+      key = "user";
+      restartUnits = [ "pocket-id.service" ];
+    };
+    pocket-id-smtp-password = {
+      sopsFile = ../secrets/pocket-id-smtp.yaml;
+      key = "password";
+      restartUnits = [ "pocket-id.service" ];
+    };
   };
 
   networking.hosts."127.0.0.1" = [ pocketIdHost ];
 
   services.pocket-id = {
     enable = true;
-    credentials.ENCRYPTION_KEY = config.sops.secrets.pocket-id-encryption-key.path;
+    credentials = {
+      ENCRYPTION_KEY = config.sops.secrets.pocket-id-encryption-key.path;
+      SMTP_USER = config.sops.secrets.pocket-id-smtp-user.path;
+      SMTP_PASSWORD = config.sops.secrets.pocket-id-smtp-password.path;
+    };
     settings = {
       APP_URL = "https://${pocketIdHost}";
       HOST = "127.0.0.1";
@@ -21,6 +37,15 @@ in
       DB_CONNECTION_STRING = "${config.services.pocket-id.dataDir}/pocket-id.db";
       TRUST_PROXY = true;
       ANALYTICS_DISABLED = true;
+      UI_CONFIG_DISABLED = true;
+      SMTP_HOST = "email-smtp.ap-southeast-2.amazonaws.com";
+      SMTP_PORT = 465;
+      SMTP_FROM = "id@blair.nz";
+      SMTP_TLS = "tls";
+      EMAIL_LOGIN_NOTIFICATION_MODE = "browserRecognition";
+      EMAIL_ONE_TIME_ACCESS_AS_ADMIN_ENABLED = true;
+      EMAIL_API_KEY_EXPIRATION_ENABLED = true;
+      EMAIL_VERIFICATION = "optional";
     };
   };
 
