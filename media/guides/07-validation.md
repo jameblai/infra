@@ -3,14 +3,26 @@
 Use a small, legitimately accessible download to test the full path. Run
 host commands as root on ardelia.
 
-- Prowlarr tests both app connections and syncs at least one working indexer.
-- Sonarr and Radarr test their qBittorrent connection and a known release in
-  Interactive Search. Confirm the chosen profile, category, and library root.
+- Confirm native services and Tailscale Serve are healthy and Web UIs bind only
+  to loopback (`127.0.0.1` on ports `7878`, `8080`, `8096`, `8989`, `9696`):
+  ```sh
+  systemctl is-active media jellyfin prowlarr radarr sonarr tailscale-serve recyclarr.timer
+  ss -tlnp | grep -E ':(7878|8080|8096|8989|9696)\b'
+  tailscale serve status
+  ```
+- Prowlarr tests both app connections (`http://127.0.0.1:8989` and
+  `http://127.0.0.1:7878`) and syncs at least one working indexer.
+- Sonarr and Radarr test their qBittorrent connection (`127.0.0.1:8080`) and a
+  known release in Interactive Search. Confirm the chosen profile, category,
+  and library root.
+- Run the Recyclarr preview commands from [README](../README.md) for both
+  Sonarr and Radarr and confirm the planned changes before syncing.
 - Import one episode and one movie. Compare download and library files with
   `stat -c '%d:%i %h %n' <download> <library-file>`: same device and inode,
-  link count at least two.
+  link count at least two, group `media` (`994`).
 - In Jellyfin, confirm the right show/movie and playback. Test Direct Play
-  and force one transcode; the dashboard must show hardware acceleration.
+  and force one transcode; the dashboard must show VA-API hardware
+  acceleration.
 
 ## VPN and port rotation
 

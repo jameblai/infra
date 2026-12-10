@@ -5,9 +5,13 @@
     ../../modules/backup.nix
     ../../modules/forgejo.nix
     ../../modules/jellyfin.nix
-    ../../modules/pocket-id.nix
-    ../../modules/public-ingress.nix
     ../../modules/media.nix
+    ../../modules/pocket-id.nix
+    ../../modules/prowlarr.nix
+    ../../modules/public-ingress.nix
+    ../../modules/radarr.nix
+    ../../modules/recyclarr.nix
+    ../../modules/sonarr.nix
   ];
 
   networking = {
