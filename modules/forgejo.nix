@@ -41,7 +41,7 @@ in
         ENABLE_INTERNAL_SIGNIN = false;
       };
       actions.ENABLED = false;
-      log.ENABLE_ACCESS_LOG = true;
+      log.LOGGER_ACCESS_MODE = "console";
     };
   };
 
