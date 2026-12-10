@@ -23,7 +23,16 @@ let
   };
 in
 {
-  virtualisation.docker.enable = true;
+  virtualisation.docker = {
+    enable = true;
+    daemon.settings = {
+      log-driver = "local";
+      log-opts = {
+        max-size = "10m";
+        max-file = "3";
+      };
+    };
+  };
 
   users.groups.media.gid = 994;
   users.users.jamesblair.extraGroups = [ "media" ];
