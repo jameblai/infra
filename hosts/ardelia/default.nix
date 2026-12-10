@@ -12,7 +12,11 @@
   };
 
   time.timeZone = "Pacific/Auckland";
-  sops.age.keyFile = "/var/lib/sops-nix/key.txt";
+  sops = {
+    age.keyFile = "/var/lib/sops-nix/key.txt";
+    age.sshKeyPaths = [ ];
+    gnupg.sshKeyPaths = [ ];
+  };
 
   boot = {
     loader = {
