@@ -1,12 +1,8 @@
-{ pkgs, username, ... }:
+{ pkgs, ... }:
 {
   imports = [
     ./hardware-configuration.nix
-    ../../modules/common.nix
-    ../../modules/vm-network.nix
     ../../modules/media.nix
-    ../../modules/tailscale-serve.nix
-    ../../modules/rex.nix
   ];
 
   networking = {
@@ -14,28 +10,27 @@
     networkmanager.enable = true;
   };
 
-  nixpkgs.hostPlatform = "x86_64-linux";
-
   boot = {
     loader = {
       systemd-boot.enable = true;
       efi.canTouchEfiVariables = true;
     };
     kernelPackages = pkgs.linuxPackages_latest;
-    # Drop page cache (mostly qBittorrent's) before swapping out VM and
-    # process memory.
-    kernel.sysctl."vm.swappiness" = 10;
   };
   hardware = {
     enableRedistributableFirmware = true;
-    cpu.amd.updateMicrocode = true;
     graphics.enable = true;
   };
 
-  virtualisation.libvirtd = {
-    enable = true;
-    onBoot = "start";
-    onShutdown = "shutdown";
+  nix = {
+    settings.experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+    gc = {
+      automatic = true;
+      options = "--delete-older-than 14d";
+    };
   };
 
   services = {
@@ -48,18 +43,48 @@
         KbdInteractiveAuthentication = false;
       };
     };
+    rex = {
+      enable = true;
+      user = "jamesblair";
+      group = "users";
+      socketMode = "0600";
+      # Embedded tsnet node; sign it in with the link from `journalctl -u rex`.
+      tailscale = {
+        enable = true;
+        hostname = "ardelia-rex";
+      };
+    };
   };
-  systemd.sleep.settings.Sleep = {
-    AllowSuspend = "no";
-    AllowHibernation = "no";
-    AllowHybridSleep = "no";
-    AllowSuspendThenHibernate = "no";
+  environment.sessionVariables.REX_RUNTIME_DIR = "/run/rex";
+
+  users.users.jamesblair = {
+    isNormalUser = true;
+    extraGroups = [ "wheel" ];
+    openssh.authorizedKeys.keys = [
+      "sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIDO5CzRLd9rWVVnYr8NFmH3U3BL7msNLrdKtPVSY6I2KAAAABHNzaDo= james@blair.nz"
+    ];
   };
 
-  users.users.${username}.extraGroups = [
-    "libvirtd"
-    "networkmanager"
-  ];
+  virtualisation.libvirtd = {
+    enable = true;
+    onShutdown = "shutdown";
+  };
+  systemd.services.vm-network-filters = {
+    description = "Install VM libvirt network isolation";
+    wantedBy = [ "multi-user.target" ];
+    after = [ "libvirtd.service" ];
+    requires = [ "libvirtd.service" ];
+    before = [ "libvirt-guests.service" ];
+    path = [ pkgs.libvirt ];
+    script = ''
+      virsh --connect qemu:///system nwfilter-define ${./vm-isolation.xml}
+      virsh --connect qemu:///system nwfilter-define ${../tsuzuri/network-filter.xml}
+    '';
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+    };
+  };
 
   system.stateVersion = "25.11";
 }

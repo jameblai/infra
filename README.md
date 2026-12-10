@@ -44,7 +44,7 @@ Then enroll Tailscale the same way and approve the login URL:
 asobi's sudo needs a password; set it with
 `sudo virsh set-user-password asobi jamesblair '<password>'`.
 
-Network isolation: tsuzuri and uoacys sit on libvirt's NAT network behind the
-`vm-isolation` filter in `modules/`, which blocks private addresses other
+Network isolation: tsuzuri sits on libvirt's NAT network behind the
+`vm-isolation` filter in `hosts/ardelia/`, which blocks private addresses other
 than DHCP and DNS. asobi uses macvtap on `eno1` to get its own LAN address for
 the 25565 forward; ufw inside it is its only LAN boundary.

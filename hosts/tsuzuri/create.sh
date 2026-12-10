@@ -41,7 +41,7 @@ curl -fsSL --retry 3 "$image_url/SHA512SUMS" -o "$work_dir/SHA512SUMS"
   awk -v image="$image" '$2 == image' SHA512SUMS > image.sha512
   sha512sum --check --strict image.sha512
 )
-mkdir -p /var/lib/libvirt/images
+mkdir -p /var/lib/libvirt/images /var/lib/libvirt/boot
 # Thin disk with no backing file; discard can release unused host storage.
 qemu-img convert -f qcow2 -O qcow2 "$work_dir/$image" "$disk"
 qemu-img resize "$disk" 100G

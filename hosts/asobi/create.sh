@@ -34,7 +34,7 @@ curl -fsSL --retry 3 "$image_url/SHA512SUMS" -o "$work_dir/SHA512SUMS"
   awk -v image="$image" '$2 == image' SHA512SUMS > image.sha512
   sha512sum --check --strict image.sha512
 )
-mkdir -p /var/lib/libvirt/images
+mkdir -p /var/lib/libvirt/images /var/lib/libvirt/boot
 qemu-img convert -f qcow2 -O qcow2 "$work_dir/$image" "$disk"
 qemu-img resize "$disk" 50G
 seed=/var/lib/libvirt/boot/asobi-seed.iso
