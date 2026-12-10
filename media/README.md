@@ -1,19 +1,38 @@
 # Media
 
-Docker Compose stack for Gluetun, qBittorrent, Prowlarr, Sonarr, Radarr,
-Recyclarr, and Jellyfin on `ardelia`. Jellyfin serves shows and movies. Runtime data lives under
-`/srv/media`; secrets are in `secrets/`, encrypted with sops. WebUI ports bind only to loopback and are exposed as named
-Tailscale Services at `https://<service>.<tailnet>.ts.net`.
+On ardelia, `media.service` runs [Compose](compose.yaml) from the Nix store.
+Edit image pins in Git, deploy through NixOS, and run the
+[validation checklist](guides/07-validation.md). Before a database upgrade,
+back up appdata: reverting an image without restoring its matching database
+can break rollback.
 
-Before adding real downloads, verify that Gluetun uses the VPN exit IP; IPv4,
-IPv6, and DNS all fail closed while the tunnel reconnects; and qBittorrent
-recovers without leaking traffic after both a Gluetun restart and a host reboot.
+Web UIs bind to loopback and are exposed as named Tailscale Services, not on the
+WAN. Keep Gluetun, qBittorrent, and port-sync in the same network namespace.
+Proton WireGuard credentials need NAT-PMP enabled. Never publish the torrent
+port through Docker: Proton assigns it through the tunnel.
 
-Images are pinned by version and digest. For manual deployments, update and
-verify one service at a time; do not use in-app or unattended container updates.
-See the
-[November 2026 upgrade notes](guides/08-image-upgrade.md) for migration and
-backup requirements for the current image update.
+## App settings
 
-For the anime-focused TRaSH Guides configuration and Recyclarr automation plan,
-start with [`guides/README.md`](guides/README.md).
+| App | Settings |
+| --- | --- |
+| qBittorrent | Use Web UI credentials and enable localhost auth bypass for port-sync. Download to `/data/torrents`; categories `sonarr` → `/data/torrents/tv` and `radarr` → `/data/torrents/movies`. |
+| Prowlarr | Full Sync to `http://sonarr:8989` and `http://radarr:7878` with each app's API key. Use `http://prowlarr:9696` as the Prowlarr URL inside Compose. |
+| Sonarr and Radarr | qBittorrent at `gluetun:8080` with the matching category and Completed Download Handling. Use hardlinks and no remote path mappings. Roots are `/data/library/tv` and `/data/library/movies`. Use the Recyclarr-managed `[Anime] Remux-1080p` profile and Sonarr's **Anime** series type. |
+| Jellyfin | Separate Shows and Movies libraries at the same roots, read-only. Use VA-API on ardelia's AMD GPU and verify a real transcode. |
+
+The download and library trees share `/srv/media/data` on the host. Keep them
+on the same filesystem and preserve media group ownership (GID 994).
+
+## Recyclarr
+
+[recyclarr.yml](recyclarr.yml) owns the anime profile, scores, naming, and
+Proper/Repack setting. Dual audio and uncensored are preferences, not
+requirements. API keys are in the SOPS-encrypted `secrets/recyclarr.env` at the
+repository root. Preview profile changes before letting the weekly sync apply
+them. As root on ardelia:
+
+```sh
+compose=$(docker inspect -f '{{ index .Config.Labels "com.docker.compose.project.config_files" }}' media-recyclarr-1)
+docker compose -f "$compose" run --rm recyclarr sync sonarr --preview
+docker compose -f "$compose" run --rm recyclarr sync radarr --preview
+```

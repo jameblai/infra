@@ -1,73 +1,39 @@
-# End-to-end validation
+# Media validation
 
-Validate with one small, legitimately accessible anime episode and one movie
-before enabling broad automatic searches.
+Use a small, legitimately accessible download to test the full path. Run
+host commands as root on ardelia.
 
-## Configuration checks
+- Prowlarr tests both app connections and syncs at least one working indexer.
+- Sonarr and Radarr test their qBittorrent connection and a known release in
+  Interactive Search. Confirm the chosen profile, category, and library root.
+- Import one episode and one movie. Compare download and library files with
+  `stat -c '%d:%i %h %n' <download> <library-file>`: same device and inode,
+  link count at least two.
+- In Jellyfin, confirm the right show/movie and playback. Test Direct Play
+  and force one transcode; the dashboard must show hardware acceleration.
 
-- Prowlarr tests both application connections successfully.
-- At least one anime indexer is synchronized and tests successfully in Sonarr
-  and Radarr.
-- Sonarr and Radarr test qBittorrent at `gluetun:8080` successfully.
-- Sonarr has root `/data/library/tv` and category `sonarr`.
-- Radarr has root `/data/library/movies` and category `radarr`.
-- Gluetun's control server lists one forwarded port:
-  `sudo docker compose exec -T gluetun wget -qO-
-  http://127.0.0.1:8000/v1/portforward`.
-- qBittorrent's `listen_port` (WebUI or `/api/v2/app/preferences`) equals
-  the forwarded port, bound to `tun0`.
-- Both apps show `[Anime] Remux-1080p` with TRaSH custom formats and scores.
-- New Sonarr titles use series type `Anime`.
-- Jellyfin has separate Shows and Movies libraries.
+## VPN and port rotation
 
-## Test a release decision
+Before running downloads, verify the torrent client's egress IP is the VPN's,
+not ardelia's WAN IP. During a controlled tunnel interruption, confirm internet
+access fails through IPv4, IPv6, and DNS from the shared namespace. An HTTP
+failure alone doesn't prove the boundary. Don't bring qBittorrent up on a
+different network to troubleshoot it.
 
-Use `Interactive Search` in Sonarr/Radarr. Inspect several results and confirm:
-
-- rejected raws, low-quality groups, unwanted dubs, or AV1 releases explain the
-  expected custom-format rejection;
-- good release groups receive the expected tier score;
-- dual audio is preferred only to the degree configured;
-- size limits are reasonable for the specific title.
-
-Interactive search is the quickest way to distinguish a profile problem from
-an indexer/category problem.
-
-## Verify import and hardlinks
-
-After qBittorrent completes and Sonarr/Radarr imports, identify the source and
-library paths on the host and compare inode numbers:
+With Gluetun healthy:
 
 ```sh
-stat -c '%d:%i %h %n' \
-  /srv/media/data/torrents/tv/path/to/episode.mkv \
-  /srv/media/data/library/tv/path/to/episode.mkv
+docker exec media-gluetun-1 wget -qO- http://127.0.0.1:8000/v1/portforward
+docker exec media-gluetun-1 wget -qO- http://127.0.0.1:8080/api/v2/app/preferences
+docker logs --tail 20 media-port-sync-1
 ```
 
-Both files should have the same device and inode; the link count should be at
-least `2`. Repeat with a Radarr movie. Different inodes mean the import copied
-instead of hardlinking—check mounts, filesystem boundaries, permissions, and
-`Use Hardlinks instead of Copy`.
+Gluetun should report one forwarded port. qBittorrent's `listen_port` must
+match, `current_network_interface` must be `tun0`, and UPnP and random ports
+must be off. With a reachable control server reporting no ports, port-sync
+should bind qBittorrent to `lo`. If the control server is unreachable,
+port-sync holds the last settings; Gluetun's firewall remains the leak barrier.
 
-## Verify playback
-
-In Jellyfin, scan the Shows and Movies libraries, then:
-
-1. Confirm the series/movie is matched correctly.
-2. Check season, absolute number, special, audio, and subtitle metadata.
-3. Direct Play on a capable client.
-4. Force one transcode and confirm hardware acceleration in the dashboard.
-
-## Verify the VPN boundary
-
-Finally repeat the repository's Gluetun leak and recovery tests. Confirm that
-qBittorrent cannot reach the internet while the VPN is down and that Sonarr and
-Radarr reconnect to `gluetun:8080` after Gluetun recovers.
-
-Then verify port rotation handling: restart Gluetun and confirm within about
-a minute that the control server reports a new port and `port-sync` logs the
-qBittorrent update to it. While the VPN is down, qBittorrent must sit at
-`listen_port` 0 on `lo`, and it must reconverge without manual steps once the
-tunnel is back.
-
-Once all checks pass, enable normal monitoring and the Recyclarr schedule.
+Repeat after restarting Gluetun and after a host reboot. Verify Sonarr and
+Radarr reconnect, the forwarded port reconverges without manual changes, and
+the Web UIs are still reachable only on the tailnet.

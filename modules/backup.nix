@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ config, pkgs, ... }:
 let
   forgejo = config.services.forgejo;
   pocketId = config.services.pocket-id;
@@ -14,16 +14,13 @@ in
     repository = "s3:s3.ap-southeast-2.amazonaws.com/ardelia-backups";
     environmentFile = config.sops.secrets."backup.env".path;
     initialize = true;
-    paths =
-      [ "/srv/media/appdata" ]
-      ++ lib.optionals forgejo.enable [
-        forgejo.stateDir
-        "${sqliteBackupDir}/forgejo.db.bak"
-      ]
-      ++ lib.optionals pocketId.enable [
-        pocketId.dataDir
-        "${sqliteBackupDir}/pocket-id.db.bak"
-      ];
+    paths = [
+      "/srv/media/appdata"
+      forgejo.stateDir
+      "${sqliteBackupDir}/forgejo.db.bak"
+      pocketId.dataDir
+      "${sqliteBackupDir}/pocket-id.db.bak"
+    ];
     exclude = [
       "*.db"
       "*.db-shm"
@@ -34,7 +31,6 @@ in
     backupPrepareCommand = ''
       find /srv/media/appdata -name '*.db' ! -name logs.db -exec ${pkgs.sqlite}/bin/sqlite3 {} ".backup '{}.bak'" \;
 
-      # Make a consistent SQLite copy before restic reads the application's state.
       backup_sqlite() (
         install -d -m 0700 '${sqliteBackupDir}' || exit 1
         sqlite_backup=$(mktemp '${sqliteBackupDir}/backup.XXXXXX') || exit 1
@@ -42,9 +38,7 @@ in
         ${pkgs.sqlite}/bin/sqlite3 -readonly "$1" ".backup '$sqlite_backup'" || exit 1
         mv -fT -- "$sqlite_backup" "$2"
       )
-    '' + lib.optionalString forgejo.enable ''
       backup_sqlite '${forgejo.database.path}' '${sqliteBackupDir}/forgejo.db.bak' || exit 1
-    '' + lib.optionalString pocketId.enable ''
       backup_sqlite '${pocketId.settings.DB_CONNECTION_STRING}' '${sqliteBackupDir}/pocket-id.db.bak' || exit 1
     '';
     backupCleanupCommand = ''
