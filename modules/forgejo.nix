@@ -2,29 +2,6 @@
 let
   forgejoHost = "git.blair.nz";
   forgejo = config.services.forgejo;
-  forgejoGithubTheme =
-    let
-      version = "1.8.0";
-      baseUrl = "https://github.com/whereareiam/forgejo-github-theme/releases/download/${version}";
-      base = pkgs.fetchurl {
-        url = "${baseUrl}/theme-github-base.tar.gz";
-        hash = "sha256-EYgoZf9nodtIvWYxbxMAZpC1nZRfMSEekmXxuaSJBqw=";
-      };
-      templates = pkgs.fetchurl {
-        url = "${baseUrl}/theme-github-templates.tar.gz";
-        hash = "sha256-pPPyNojFY2xFGIU2ufcw6OPUnPlud54ZlmdXqmpsGzI=";
-      };
-      wording = pkgs.fetchurl {
-        url = "${baseUrl}/theme-github-wording.tar.gz";
-        hash = "sha256-7X6wkTp5CaQiAOhl/Axm3yKwltcSGmCGwZDZqzY2v0I=";
-      };
-    in
-    pkgs.runCommand "forgejo-github-theme-${version}" { } ''
-      mkdir -p "$out/public/assets/css"
-      tar -xzf "${templates}" -C "$out"
-      tar -xzf "${wording}" -C "$out"
-      tar -xzf "${base}" -C "$out/public/assets/css"
-    '';
   forgejoBackend = "127.0.0.1:${toString forgejo.settings.server.HTTP_PORT}";
   forgejoRouterSocket = "/run/nginx/forgejo-router.sock";
   forgejoProxyHeaders = clientAddress: ''
@@ -75,10 +52,6 @@ in
         LANDING_PAGE = "explore";
       };
       "ui.meta".AUTHOR = "Forgejo";
-      ui = {
-        THEMES = "github-auto,github-light,github-dark,github-soft-dark";
-        DEFAULT_THEME = "github-auto";
-      };
       picture.DISABLE_GRAVATAR = true;
       other = {
         SHOW_FOOTER_VERSION = false;
@@ -107,11 +80,9 @@ in
   };
 
   systemd.tmpfiles.rules = [
-    "L+ '${forgejo.customDir}/public' - - - - ${forgejoGithubTheme}/public"
-    "L+ '${forgejo.customDir}/templates' - - - - ${forgejoGithubTheme}/templates"
+    "r '${forgejo.customDir}/public' - - - - -"
+    "r '${forgejo.customDir}/templates' - - - - -"
   ];
-
-  systemd.services.forgejo.restartTriggers = [ forgejoGithubTheme ];
 
   services.anubis.instances.forgejo = {
     group = config.services.nginx.group;
