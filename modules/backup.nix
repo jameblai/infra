@@ -31,7 +31,6 @@ in
     backupPrepareCommand = ''
       find /srv/media/appdata -name '*.db' ! -name logs.db -exec ${pkgs.sqlite}/bin/sqlite3 {} ".backup '{}.bak'" \;
 
-      # Make a consistent SQLite copy before restic reads the application's state.
       backup_sqlite() (
         install -d -m 0700 '${sqliteBackupDir}' || exit 1
         sqlite_backup=$(mktemp '${sqliteBackupDir}/backup.XXXXXX') || exit 1

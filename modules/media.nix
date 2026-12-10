@@ -2,7 +2,6 @@
 let
   docker = "${config.virtualisation.docker.package}/bin/docker";
   tailscale = "${config.services.tailscale.package}/bin/tailscale";
-  # Package only files Compose uses; documentation edits must not reload the stack.
   mediaComposeSource = lib.fileset.toSource {
     root = ../media;
     fileset = lib.fileset.unions [
