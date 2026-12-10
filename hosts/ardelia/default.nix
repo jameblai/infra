@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 {
   imports = [
     ./hardware-configuration.nix
@@ -16,6 +16,11 @@
     age.keyFile = "/var/lib/sops-nix/key.txt";
     age.sshKeyPaths = [ ];
     gnupg.sshKeyPaths = [ ];
+    secrets.root-password = {
+      sopsFile = ../../secrets/users.yaml;
+      key = "root";
+      neededForUsers = true;
+    };
   };
 
   boot = {
@@ -42,14 +47,9 @@
   };
 
   services = {
-    tailscale.enable = true;
-    openssh = {
+    tailscale = {
       enable = true;
-      settings = {
-        PermitRootLogin = "no";
-        PasswordAuthentication = false;
-        KbdInteractiveAuthentication = false;
-      };
+      extraSetFlags = [ "--ssh" ];
     };
     rex = {
       enable = true;
@@ -64,12 +64,10 @@
   };
   environment.sessionVariables.REX_RUNTIME_DIR = "/run/rex";
 
-  users.users.jamesblair = {
-    isNormalUser = true;
-    extraGroups = [ "wheel" ];
-    openssh.authorizedKeys.keys = [
-      "sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIDO5CzRLd9rWVVnYr8NFmH3U3BL7msNLrdKtPVSY6I2KAAAABHNzaDo= james@blair.nz"
-    ];
+  users = {
+    mutableUsers = false;
+    users.root.hashedPasswordFile = config.sops.secrets.root-password.path;
+    users.jamesblair.isNormalUser = true;
   };
 
   virtualisation.libvirtd = {

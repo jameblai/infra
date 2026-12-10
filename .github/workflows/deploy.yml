@@ -1,0 +1,26 @@
+name: Deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency: deploy
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+      - uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4.4.0
+        with:
+          oauth-client-id: TyP8H9EbQV11CNTRL-kX93C2hg8711CNTRL
+          audience: api.tailscale.com/TyP8H9EbQV11CNTRL-kX93C2hg8711CNTRL
+          tags: tag:ci
+      - env:
+          NIX_SSHOPTS: -o StrictHostKeyChecking=accept-new
+        run: nix run --inputs-from . nixpkgs#nixos-rebuild-ng -- switch --flake .#ardelia --target-host root@ardelia
