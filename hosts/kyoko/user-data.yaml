@@ -47,8 +47,13 @@ write_files:
     content: |
       log:
         level: info
+      server:
+        connections:
+          forgejo:
+            url: https://git.blair.nz/
+            uuid: ea31d54c-007d-4fd0-bbd2-b52bc458b5bb
+            token_url: file:$CREDENTIALS_DIRECTORY/token
       runner:
-        file: /var/lib/forgejo-runner/.runner
         capacity: 2
         timeout: 3h
         shutdown_timeout: 30m
@@ -68,12 +73,13 @@ write_files:
       After=network-online.target docker.service
       Wants=network-online.target
       Requires=docker.service
-      ConditionPathExists=/var/lib/forgejo-runner/.runner
+      ConditionPathExists=/etc/forgejo-runner/token
 
       [Service]
       User=forgejo-runner
       Group=forgejo-runner
       WorkingDirectory=/var/lib/forgejo-runner
+      LoadCredential=token:/etc/forgejo-runner/token
       ExecStart=/usr/local/bin/forgejo-runner daemon --config /etc/forgejo-runner/config.yaml
       Restart=on-failure
       RestartSec=10s
