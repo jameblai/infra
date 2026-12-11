@@ -93,7 +93,7 @@ in
 
   systemd.services.forgejo = {
     path = [ pkgs.openssh ];
-    preStart = lib.mkAfter ''
+    preStart = lib.mkBefore ''
       if [ ! -e ${forgejoSigningKey} ]; then
         mkdir -p "$(dirname ${forgejoSigningKey})"
         ssh-keygen -q -t ed25519 -N "" -C "Forgejo <git@blair.nz>" -f ${forgejoSigningKey}
