@@ -93,6 +93,46 @@ in
       SERVE_ROBOTS_TXT = true;
       XFF_STRIP_PRIVATE = false;
     };
+    policy.settings.thresholds = [
+      {
+        name = "minimal-suspicion";
+        expression = "weight <= 0";
+        action = "ALLOW";
+      }
+      {
+        name = "mild-suspicion";
+        expression.all = [
+          "weight > 0"
+          "weight < 10"
+        ];
+        action = "CHALLENGE";
+        challenge = {
+          algorithm = "metarefresh";
+          difficulty = 1;
+        };
+      }
+      {
+        name = "moderate-suspicion";
+        expression.all = [
+          "weight >= 10"
+          "weight < 20"
+        ];
+        action = "CHALLENGE";
+        challenge = {
+          algorithm = "fast";
+          difficulty = 4;
+        };
+      }
+      {
+        name = "high-suspicion";
+        expression = "weight >= 20";
+        action = "CHALLENGE";
+        challenge = {
+          algorithm = "fast";
+          difficulty = 6;
+        };
+      }
+    ];
   };
 
   services.nginx.virtualHosts = {
