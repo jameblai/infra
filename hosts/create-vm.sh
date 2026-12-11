@@ -12,7 +12,7 @@ case "$vm" in
     network=network=default,model=virtio,filterref.filter=$filter
     ;;
   kyoko)
-    memory=6144 vcpus=4 disk_size=80G filter=kyoko-isolation
+    memory=4096 vcpus=4 disk_size=80G filter=kyoko-isolation
     network=network=default,model=virtio,filterref.filter=$filter
     ;;
   *) echo 'Usage: bash hosts/create-vm.sh {asobi|kyoko|tsuzuri}' >&2; exit 1 ;;
