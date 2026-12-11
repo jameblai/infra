@@ -1,0 +1,128 @@
+#cloud-config
+hostname: kyoko
+timezone: Pacific/Auckland
+manage_etc_hosts: true
+disable_root: true
+ssh_pwauth: false
+users:
+  - name: jamesblair
+    gecos: James Blair
+    groups: [sudo]
+    shell: /bin/bash
+    lock_passwd: true
+    sudo: ['ALL=(ALL) NOPASSWD:ALL']
+    ssh_authorized_keys:
+      - sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIDO5CzRLd9rWVVnYr8NFmH3U3BL7msNLrdKtPVSY6I2KAAAABHNzaDo= james@blair.nz
+package_update: true
+packages:
+  - ca-certificates
+  - git
+  - curl
+  - ufw
+  - unattended-upgrades
+  - apt-listchanges
+  - qemu-guest-agent
+  - zram-tools
+  - docker.io
+  - nix-setup-systemd
+write_files:
+  - path: /etc/ssh/sshd_config.d/00-hardening.conf
+    content: |
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      PermitRootLogin no
+  - path: /etc/apt/apt.conf.d/20auto-upgrades
+    content: |
+      APT::Periodic::Update-Package-Lists "1";
+      APT::Periodic::Unattended-Upgrade "1";
+  - path: /etc/default/zramswap
+    content: |
+      ALGO=zstd
+      PERCENT=50
+      PRIORITY=100
+  - path: /etc/default/grub.d/99-console-recovery.cfg
+    content: |
+      GRUB_TIMEOUT_STYLE=menu
+      GRUB_TIMEOUT=5
+  - path: /etc/forgejo-runner/config.yaml
+    content: |
+      log:
+        level: info
+      runner:
+        file: /var/lib/forgejo-runner/.runner
+        capacity: 2
+        timeout: 3h
+        shutdown_timeout: 30m
+        labels:
+          - ubuntu-latest:docker://ghcr.io/catthehacker/ubuntu:act-24.04
+          - nix:host
+      cache:
+        enabled: true
+        dir: /var/lib/forgejo-runner/cache
+      container:
+        network: ""
+        privileged: false
+        docker_host: "-"
+  - path: /etc/systemd/system/forgejo-runner.service
+    content: |
+      [Unit]
+      Description=Forgejo Actions runner
+      After=network-online.target docker.service nix-daemon.service
+      Wants=network-online.target
+      Requires=docker.service
+      ConditionPathExists=/var/lib/forgejo-runner/.runner
+
+      [Service]
+      User=forgejo-runner
+      Group=forgejo-runner
+      WorkingDirectory=/var/lib/forgejo-runner
+      Environment="NIX_CONFIG=experimental-features = nix-command flakes"
+      ExecStart=/usr/local/bin/forgejo-runner daemon --config /etc/forgejo-runner/config.yaml
+      Restart=on-failure
+      RestartSec=10s
+
+      [Install]
+      WantedBy=multi-user.target
+  - path: /etc/systemd/system/ci-cleanup.service
+    content: |
+      [Unit]
+      Description=Prune unused Docker images and the Nix store
+
+      [Service]
+      Type=oneshot
+      ExecStart=/usr/bin/docker system prune --all --force --filter until=168h
+      ExecStart=/usr/bin/nix-collect-garbage
+  - path: /etc/systemd/system/ci-cleanup.timer
+    content: |
+      [Unit]
+      Description=Weekly CI cleanup
+
+      [Timer]
+      OnCalendar=weekly
+      Persistent=true
+
+      [Install]
+      WantedBy=timers.target
+runcmd:
+  - [systemctl, enable, --now, qemu-guest-agent]
+  - [sh, -ec, 'sed -i "s/^# *en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/" /etc/locale.gen; locale-gen']
+  - [sh, -ec, 'curl -fsSL https://tailscale.com/install.sh -o /run/install-tailscale.sh; sh /run/install-tailscale.sh']
+  - [ufw, default, deny, incoming]
+  - [ufw, default, allow, outgoing]
+  - [ufw, allow, in, 'on', tailscale0]
+  - [ufw, --force, enable]
+  - [sh, -ec, 'sshd -t; systemctl reload ssh']
+  - [systemctl, restart, zramswap]
+  - [update-grub]
+  - - sh
+    - -ec
+    - |
+      url=https://code.forgejo.org/forgejo/runner/releases/download/v13.3.0/forgejo-runner-13.3.0-linux-amd64
+      curl -fsSL --retry 3 "$url" -o /run/forgejo-runner
+      echo '29c95bf65db9444abdd08851c46c26fd81fc6849033d2b055cadcedb1014c5de  /run/forgejo-runner' | sha256sum --check --strict
+      install -m 0755 /run/forgejo-runner /usr/local/bin/forgejo-runner
+      rm /run/forgejo-runner
+  - [useradd, --system, --create-home, --home-dir, /var/lib/forgejo-runner, --shell, /usr/sbin/nologin, --groups, 'docker,nix-users', forgejo-runner]
+  - [systemctl, daemon-reload]
+  - [systemctl, enable, --now, docker, nix-daemon.socket, ci-cleanup.timer]
+  - [systemctl, enable, forgejo-runner]

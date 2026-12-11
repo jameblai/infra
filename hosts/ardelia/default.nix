@@ -90,6 +90,7 @@
     script = ''
       virsh --connect qemu:///system nwfilter-define ${./vm-isolation.xml}
       virsh --connect qemu:///system nwfilter-define ${../tsuzuri/network-filter.xml}
+      virsh --connect qemu:///system nwfilter-define ${../kyoko/network-filter.xml}
     '';
     serviceConfig = {
       Type = "oneshot";

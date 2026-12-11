@@ -8,10 +8,14 @@ case "$vm" in
     network="type=direct,source=$lan_interface,source_mode=bridge,model=virtio"
     ;;
   tsuzuri)
-    memory=16384 vcpus=8 disk_size=100G
-    network=network=default,model=virtio,filterref.filter=tsuzuri-isolation
+    memory=16384 vcpus=8 disk_size=100G filter=tsuzuri-isolation
+    network=network=default,model=virtio,filterref.filter=$filter
     ;;
-  *) echo 'Usage: bash hosts/create-vm.sh {asobi|tsuzuri}' >&2; exit 1 ;;
+  kyoko)
+    memory=6144 vcpus=4 disk_size=80G filter=kyoko-isolation
+    network=network=default,model=virtio,filterref.filter=$filter
+    ;;
+  *) echo 'Usage: bash hosts/create-vm.sh {asobi|kyoko|tsuzuri}' >&2; exit 1 ;;
 esac
 shift
 
@@ -38,12 +42,12 @@ disk=/var/lib/libvirt/images/$vm.qcow2
 if [[ $vm == asobi ]]; then
   [[ -e /sys/class/net/$lan_interface ]] || { echo "Missing LAN interface $lan_interface." >&2; exit 1; }
 else
-  virsh nwfilter-dumpxml tsuzuri-isolation >/dev/null || {
+  virsh nwfilter-dumpxml "$filter" >/dev/null || {
     echo 'Apply the vm-network-filters service on ardelia before creating the VM.' >&2
     exit 1
   }
   if ! virsh net-info default | awk '$1 == "Active:" && $2 == "yes" { active=1 } END { exit !active }'; then
-    echo 'Start the default libvirt network before creating tsuzuri.' >&2
+    echo "Start the default libvirt network before creating $vm." >&2
     exit 1
   fi
 fi

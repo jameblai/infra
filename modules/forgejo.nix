@@ -74,7 +74,12 @@ in
         ENABLE_INTERNAL_SIGNIN = false;
         ENABLE_NOTIFY_MAIL = true;
       };
-      actions.ENABLED = false;
+      actions = {
+        ENABLED = true;
+        DEFAULT_ACTIONS_URL = "https://github.com";
+        ARTIFACT_RETENTION_DAYS = 30;
+        LOG_RETENTION_DAYS = 90;
+      };
       log.LOGGER_ACCESS_MODE = "console";
     };
   };
