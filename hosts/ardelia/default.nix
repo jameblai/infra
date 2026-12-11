@@ -76,6 +76,11 @@
     users.jamesblair.isNormalUser = true;
   };
 
+  environment.systemPackages = [
+    pkgs.virt-manager
+    pkgs.cloud-utils
+  ];
+
   virtualisation.libvirtd = {
     enable = true;
     onShutdown = "shutdown";
