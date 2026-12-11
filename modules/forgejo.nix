@@ -1,9 +1,10 @@
-{ config, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 let
   forgejoHost = "git.blair.nz";
   forgejo = config.services.forgejo;
   forgejoBackend = "127.0.0.1:${toString forgejo.settings.server.HTTP_PORT}";
   forgejoRouterSocket = "/run/nginx/forgejo-router.sock";
+  forgejoSigningKey = "${forgejo.stateDir}/signing/ed25519";
   forgejoProxyHeaders = clientAddress: ''
     proxy_set_header Host $host;
     proxy_set_header X-Real-IP ${clientAddress};
@@ -74,6 +75,12 @@ in
         ENABLE_INTERNAL_SIGNIN = false;
         ENABLE_NOTIFY_MAIL = true;
       };
+      "repository.signing" = {
+        FORMAT = "ssh";
+        SIGNING_KEY = "${forgejoSigningKey}.pub";
+        SIGNING_NAME = "Forgejo";
+        SIGNING_EMAIL = "git@blair.nz";
+      };
       actions = {
         ENABLED = true;
         DEFAULT_ACTIONS_URL = "https://github.com";
@@ -82,6 +89,16 @@ in
       };
       log.LOGGER_ACCESS_MODE = "console";
     };
+  };
+
+  systemd.services.forgejo = {
+    path = [ pkgs.openssh ];
+    preStart = lib.mkAfter ''
+      if [ ! -e ${forgejoSigningKey} ]; then
+        mkdir -p "$(dirname ${forgejoSigningKey})"
+        ssh-keygen -q -t ed25519 -N "" -C "Forgejo <git@blair.nz>" -f ${forgejoSigningKey}
+      fi
+    '';
   };
 
   systemd.tmpfiles.rules = [
