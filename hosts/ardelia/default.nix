@@ -79,6 +79,7 @@
   environment.systemPackages = [
     pkgs.virt-manager
     pkgs.cloud-utils
+    pkgs.jq
   ];
 
   virtualisation.libvirtd = {
