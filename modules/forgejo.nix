@@ -108,7 +108,7 @@ in
         action = "CHALLENGE";
         challenge = {
           algorithm = "metarefresh";
-          difficulty = 1;
+          difficulty = 4;
         };
       }
       {
@@ -120,7 +120,7 @@ in
         action = "CHALLENGE";
         challenge = {
           algorithm = "fast";
-          difficulty = 4;
+          difficulty = 6;
         };
       }
       {
