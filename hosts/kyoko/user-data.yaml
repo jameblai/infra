@@ -64,7 +64,7 @@ write_files:
         dir: /var/lib/forgejo-runner/cache
       container:
         network: ""
-        privileged: false
+        privileged: true
         docker_host: "-"
   - path: /etc/systemd/system/forgejo-runner.service
     content: |
