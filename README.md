@@ -12,4 +12,5 @@ Infrastructure for ardelia.
 - Radarr ([radarr.tail1251eb.ts.net](https://radarr.tail1251eb.ts.net))
 - Sonarr ([sonarr.tail1251eb.ts.net](https://sonarr.tail1251eb.ts.net))
 - asobi
+- kyoko
 - tsuzuri

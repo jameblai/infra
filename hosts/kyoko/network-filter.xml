@@ -1,0 +1,4 @@
+<filter name='kyoko-isolation' chain='root'>
+  <uuid>d9d1724a-d7b6-42b0-b0eb-f7ab9ab31bca</uuid>
+  <filterref filter='vm-isolation'/>
+</filter>
