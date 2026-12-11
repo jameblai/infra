@@ -120,7 +120,7 @@ in
         action = "CHALLENGE";
         challenge = {
           algorithm = "fast";
-          difficulty = 6;
+          difficulty = 5;
         };
       }
       {
