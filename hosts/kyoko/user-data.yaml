@@ -61,11 +61,13 @@ write_files:
           - ubuntu-latest:docker://ghcr.io/catthehacker/ubuntu:act-24.04
       cache:
         enabled: true
+        proxy_port: 4000
         dir: /var/lib/forgejo-runner/cache
       container:
         network: ""
         privileged: true
         docker_host: "-"
+        force_pull: true
   - path: /etc/systemd/system/forgejo-runner.service
     content: |
       [Unit]
@@ -112,6 +114,8 @@ runcmd:
   - [ufw, default, deny, incoming]
   - [ufw, default, allow, outgoing]
   - [ufw, allow, in, 'on', tailscale0]
+  - [ufw, allow, from, 172.16.0.0/12, to, any, port, '4000', proto, tcp]
+  - [ufw, allow, from, 192.168.0.0/16, to, any, port, '4000', proto, tcp]
   - [ufw, --force, enable]
   - [sh, -ec, 'sshd -t; systemctl reload ssh']
   - [systemctl, restart, zramswap]
