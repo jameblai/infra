@@ -52,9 +52,6 @@ in
       SMTP_PORT = 465;
       SMTP_FROM = "id@blair.nz";
       SMTP_TLS = "tls";
-      # Keep these for the first v3 start so the upgrade can migrate user preferences.
-      EMAIL_LOGIN_NOTIFICATION_MODE = "browserRecognition";
-      EMAIL_API_KEY_EXPIRATION_ENABLED = true;
       EMAIL_VERIFICATION = "optional";
     };
   };
