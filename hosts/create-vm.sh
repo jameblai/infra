@@ -8,11 +8,11 @@ case "$vm" in
     network="type=direct,source=$lan_interface,source_mode=bridge,model=virtio"
     ;;
   tsuzuri)
-    memory=16384 vcpus=8 disk_size=100G filter=tsuzuri-isolation
+    memory=12288 vcpus=8 disk_size=100G filter=tsuzuri-isolation
     network=network=default,model=virtio,filterref.filter=$filter
     ;;
   kyoko)
-    memory=4096 vcpus=4 disk_size=200G filter=kyoko-isolation
+    memory=8192 vcpus=4 disk_size=200G filter=kyoko-isolation
     network=network=default,model=virtio,filterref.filter=$filter
     ;;
   *) echo 'Usage: bash hosts/create-vm.sh {asobi|kyoko|tsuzuri}' >&2; exit 1 ;;
