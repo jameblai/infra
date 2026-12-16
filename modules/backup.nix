@@ -20,6 +20,7 @@ in
       "${sqliteBackupDir}/forgejo.db.bak"
       pocketId.dataDir
       "${sqliteBackupDir}/pocket-id.db.bak"
+      "${sqliteBackupDir}/francis.db.bak"
     ];
     exclude = [
       "*.db"
@@ -27,6 +28,7 @@ in
       "*.db-wal"
       "*.db-journal"
       "/srv/media/appdata/jellyfin/cache"
+      pocketId.settings.CACHE_PATH
     ];
     backupPrepareCommand = ''
       set -euo pipefail
@@ -46,7 +48,8 @@ in
       done
 
       backup_sqlite '${forgejo.database.path}' '${sqliteBackupDir}/forgejo.db.bak'
-      backup_sqlite '${pocketId.settings.DB_CONNECTION_STRING}' '${sqliteBackupDir}/pocket-id.db.bak'
+      backup_sqlite '${pocketId.settings.DB_CONNECTION_STRING}/pocket-id.db' '${sqliteBackupDir}/pocket-id.db.bak'
+      backup_sqlite '${pocketId.settings.DB_CONNECTION_STRING}/francis.db' '${sqliteBackupDir}/francis.db.bak'
     '';
     backupCleanupCommand = ''
       ${pkgs.curl}/bin/curl -fsS -m 10 "$HEALTHCHECK_URL$([ "$SERVICE_RESULT" = success ] || echo /fail)"

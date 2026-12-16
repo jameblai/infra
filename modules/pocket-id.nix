@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 let
   pocketIdHost = "id.blair.nz";
   pocketIdBackend = "http://127.0.0.1:1411";
@@ -32,6 +32,7 @@ in
 
   services.pocket-id = {
     enable = true;
+    package = pkgs.callPackage ../packages/pocket-id.nix { };
     credentials = {
       ENCRYPTION_KEY = config.sops.secrets.pocket-id-encryption-key.path;
       SMTP_USER = config.sops.secrets.pocket-id-smtp-user.path;
@@ -40,17 +41,19 @@ in
     settings = {
       APP_URL = "https://${pocketIdHost}";
       HOST = "127.0.0.1";
-      ACTORS_HOST = "127.0.0.1";
-      DB_CONNECTION_STRING = "${config.services.pocket-id.dataDir}/pocket-id.db";
+      CLUSTER_ADDRESS = "127.0.0.1";
+      DB_CONNECTION_STRING = config.services.pocket-id.dataDir;
+      CACHE_PATH = "${config.services.pocket-id.dataDir}/cache";
       TRUST_PROXY = true;
       ANALYTICS_DISABLED = true;
       UI_CONFIG_DISABLED = true;
+      SMTP_ENABLED = true;
       SMTP_HOST = "email-smtp.ap-southeast-2.amazonaws.com";
       SMTP_PORT = 465;
       SMTP_FROM = "id@blair.nz";
       SMTP_TLS = "tls";
+      # Keep these for the first v3 start so the upgrade can migrate user preferences.
       EMAIL_LOGIN_NOTIFICATION_MODE = "browserRecognition";
-      EMAIL_ONE_TIME_ACCESS_AS_ADMIN_ENABLED = true;
       EMAIL_API_KEY_EXPIRATION_ENABLED = true;
       EMAIL_VERIFICATION = "optional";
     };
