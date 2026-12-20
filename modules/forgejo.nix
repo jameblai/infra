@@ -5,6 +5,13 @@ let
   forgejoBackend = "127.0.0.1:${toString forgejo.settings.server.HTTP_PORT}";
   forgejoRouterSocket = "/run/nginx/forgejo-router.sock";
   forgejoSigningKey = "${forgejo.stateDir}/signing/ed25519";
+  forgejoAnubisProxy = ''
+    ${forgejoProxyHeaders "$remote_addr"}
+    proxy_set_header X-TLS-SNI-Name $ssl_server_name;
+    proxy_http_version 1.1;
+    proxy_request_buffering off;
+    proxy_pass http://unix:${config.services.anubis.instances.forgejo.settings.BIND};
+  '';
   forgejoProxyHeaders = clientAddress: ''
     proxy_set_header Host $host;
     proxy_set_header X-Real-IP ${clientAddress};
@@ -162,16 +169,11 @@ in
       enableACME = true;
       acmeRoot = null;
       onlySSL = true;
-      extraConfig = ''
+      locations."^~ /assets/".extraConfig = forgejoAnubisProxy;
+      locations."/".extraConfig = ''
         limit_req zone=general burst=60 nodelay;
         limit_conn conn_per_ip 30;
-      '';
-      locations."/".extraConfig = ''
-        ${forgejoProxyHeaders "$remote_addr"}
-        proxy_set_header X-TLS-SNI-Name $ssl_server_name;
-        proxy_http_version 1.1;
-        proxy_request_buffering off;
-        proxy_pass http://unix:${config.services.anubis.instances.forgejo.settings.BIND};
+        ${forgejoAnubisProxy}
       '';
     };
     "forgejo-router" = {
