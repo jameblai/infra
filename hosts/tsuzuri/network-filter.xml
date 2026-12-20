@@ -1,4 +1,7 @@
 <filter name='tsuzuri-isolation' chain='root'>
   <uuid>a1d82d55-d261-4369-bc74-dd5c30e54362</uuid>
   <filterref filter='vm-isolation'/>
+  <rule action='accept' direction='out' priority='-690'>
+    <ip dstipaddr='10.0.0.0' dstipmask='8' protocol='udp' dstportstart='41641'/>
+  </rule>
 </filter>
