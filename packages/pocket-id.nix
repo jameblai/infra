@@ -1,5 +1,5 @@
-# Temporary Pocket ID 3.1.0 backport from NixOS/nixpkgs#600960.
-# nixpkgs commit: b3892cb99c971f132906daac4f4409630b634198
+# Temporary Pocket ID 3.2.0 backport from NixOS/nixpkgs#600960.
+# nixpkgs commit: a7184fe992754623569e1ed770642884de06253d
 {
   lib,
   fetchFromGitHub,
@@ -16,18 +16,18 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "pocket-id";
-  version = "3.1.0";
+  version = "3.2.0";
 
   src = fetchFromGitHub {
     owner = "pocket-id";
     repo = "pocket-id";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-SzqYcCeMUfey3CnscA8svGSyEDbb9yR43VpkBXAmb7E=";
+    hash = "sha256-yOCAb7bWNqfNTLtPEGZEN5Ul50SPbgPkHmOVpKbImAQ=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/backend";
 
-  vendorHash = "sha256-fZbXOQQnFS8jaeggWlNm1uZd1BohWltnbsNy9G34NWs=";
+  vendorHash = "sha256-6YJ0K5KQ+k6WOs5eBBSFRiHdwtp1Z7aJmfA79vmWdxI=";
 
   env.CGO_ENABLED = 0;
   ldflags = [
