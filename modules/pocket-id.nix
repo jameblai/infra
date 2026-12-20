@@ -60,16 +60,13 @@ in
     enableACME = true;
     acmeRoot = null;
     onlySSL = true;
-    extraConfig = ''
-      limit_req zone=general burst=40 nodelay;
-      limit_conn conn_per_ip 30;
-    '';
     locations."^~ /setup".extraConfig = "return 404;";
     locations."^~ /api/signup/setup".extraConfig = "return 404;";
     locations."^~ /api/webauthn" = {
       proxyPass = pocketIdBackend;
       extraConfig = ''
         limit_req zone=auth burst=10 nodelay;
+        limit_conn conn_per_ip 30;
         ${pocketIdProxyHeaders}
       '';
     };
@@ -77,12 +74,25 @@ in
       proxyPass = pocketIdBackend;
       extraConfig = ''
         limit_req zone=auth burst=10 nodelay;
+        limit_conn conn_per_ip 30;
         ${pocketIdProxyHeaders}
       '';
     };
-    locations."/" = {
+    locations."^~ /_app/immutable/" = {
       proxyPass = pocketIdBackend;
       extraConfig = pocketIdProxyHeaders;
+    };
+    locations."^~ /fonts/" = {
+      proxyPass = pocketIdBackend;
+      extraConfig = pocketIdProxyHeaders;
+    };
+    locations."/" = {
+      proxyPass = pocketIdBackend;
+      extraConfig = ''
+        limit_req zone=general burst=40 nodelay;
+        limit_conn conn_per_ip 30;
+        ${pocketIdProxyHeaders}
+      '';
     };
   };
 }
