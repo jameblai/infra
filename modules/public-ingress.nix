@@ -1,7 +1,7 @@
 { config, lib, ... }:
 {
-  sops.secrets.bunny-api-key = {
-    sopsFile = ../secrets/bunny-api-key;
+  sops.secrets.cloudflare-dns-token = {
+    sopsFile = ../secrets/cloudflare-dns-token;
     format = "binary";
     restartUnits = lib.mapAttrsToList
       (host: _: "acme-order-renew-${host}.service")
@@ -11,8 +11,8 @@
   security.acme = {
     acceptTerms = true;
     defaults = {
-      dnsProvider = "bunny";
-      credentialFiles.BUNNY_API_KEY_FILE = config.sops.secrets.bunny-api-key.path;
+      dnsProvider = "cloudflare";
+      credentialFiles.CLOUDFLARE_DNS_API_TOKEN_FILE = config.sops.secrets.cloudflare-dns-token.path;
     };
   };
 
