@@ -4,6 +4,7 @@
     ./hardware-configuration.nix
     ../../modules/arr.nix
     ../../modules/backup.nix
+    ../../modules/executor.nix
     ../../modules/forgejo.nix
     ../../modules/jellyfin.nix
     ../../modules/media.nix

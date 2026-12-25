@@ -15,6 +15,7 @@ let
   dirs =
     mode: paths: map (path: "d ${root}/${path} ${mode} jamesblair media -") paths;
   apps = {
+    executor = 4400;
     jellyfin = 8096;
     prowlarr = 9696;
     qbittorrent = 8080;
@@ -90,7 +91,7 @@ in
   };
 
   systemd.services.tailscale-serve = {
-    description = "Media apps via Tailscale Serve";
+    description = "Apps via Tailscale Serve";
     wantedBy = [ "multi-user.target" ];
     requires = [ "tailscaled.service" ];
     after = [ "tailscaled.service" ];

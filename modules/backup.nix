@@ -21,6 +21,7 @@ in
       pocketId.dataDir
       "${sqliteBackupDir}/pocket-id.db.bak"
       "${sqliteBackupDir}/francis.db.bak"
+      "${sqliteBackupDir}/executor.tar"
     ];
     exclude = [
       "*.db"
@@ -50,6 +51,13 @@ in
       backup_sqlite '${forgejo.database.path}' '${sqliteBackupDir}/forgejo.db.bak'
       backup_sqlite '${pocketId.settings.DB_CONNECTION_STRING}/pocket-id.db' '${sqliteBackupDir}/pocket-id.db.bak'
       backup_sqlite '${pocketId.settings.DB_CONNECTION_STRING}/francis.db' '${sqliteBackupDir}/francis.db.bak'
+
+      # Executor's embedded database can only be copied safely while stopped.
+      (
+        trap 'systemctl start docker-executor.service' EXIT
+        systemctl stop docker-executor.service
+        ${pkgs.gnutar}/bin/tar -C /var/lib/executor -cf '${sqliteBackupDir}/executor.tar' .
+      )
     '';
     backupCleanupCommand = ''
       ${pkgs.curl}/bin/curl -fsS -m 10 "$HEALTHCHECK_URL$([ "$SERVICE_RESULT" = success ] || echo /fail)"
