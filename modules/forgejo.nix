@@ -7,7 +7,7 @@ let
   forgejoSigningKey = "${forgejo.stateDir}/signing/ed25519";
   forgejoAnubisProxy = ''
     ${forgejoProxyHeaders "$remote_addr"}
-    proxy_set_header X-TLS-SNI-Name $ssl_server_name;
+    proxy_set_header X-TLS-SNI-Name $forgejo_sni_name;
     proxy_http_version 1.1;
     proxy_request_buffering off;
     proxy_pass http://unix:${config.services.anubis.instances.forgejo.settings.BIND};
@@ -163,6 +163,15 @@ in
       }
     ];
   };
+
+  # Anubis checks for domain fronting by comparing this name with the host.
+  services.nginx.commonHttpConfig = ''
+    map $ssl_server_name $forgejo_sni_name {
+      default "invalid";
+      "" "";
+      ${forgejoHost} ${forgejoHost};
+    }
+  '';
 
   services.nginx.virtualHosts = {
     ${forgejoHost} = {
