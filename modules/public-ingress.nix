@@ -32,7 +32,7 @@
       }
 
       map $rate_limit_exempt $limit_key {
-        0 $binary_remote_addr;
+        default $binary_remote_addr;
         1 "";
       }
 
