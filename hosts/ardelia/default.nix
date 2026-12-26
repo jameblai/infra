@@ -63,9 +63,13 @@
       user = "jamesblair";
       group = "users";
       socketMode = "0600";
+      # Tagged tag:rex, which belongs to no account, so Rex lets in whoever the tailnet policy
+      # allows: James's laptop and phone.
       tailscale = {
         enable = true;
         hostname = "ardelia-rex";
+        allowTailnetMembers = true;
+        advertiseTags = [ "tag:rex" ];
       };
     };
   };
