@@ -40,11 +40,7 @@
     enableRedistributableFirmware = true;
     graphics.enable = true;
   };
-  # Swap here before the disk when VM memory peaks overlap.
-  zramSwap = {
-    enable = true;
-    memoryPercent = 25;
-  };
+  zramSwap.enable = true;
 
   nix = {
     settings.experimental-features = [

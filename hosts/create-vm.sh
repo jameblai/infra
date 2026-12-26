@@ -2,9 +2,7 @@
 set -euo pipefail
 
 vm=${1:-}
-# The VMs' memory adds up to more than ardelia has. Each returns free pages through
-# freePageReporting, and zram on ardelia absorbs overlapping peaks.
-cpu_shares=100
+# Memory may add up to more than ardelia has: VMs return free pages, and zram absorbs peaks.
 case "$vm" in
   asobi)
     memory=6144 vcpus=4 disk_size=50G lan_interface=eno1
@@ -15,7 +13,7 @@ case "$vm" in
     network=network=default,model=virtio,filterref.filter=$filter
     ;;
   kyoko)
-    memory=8192 vcpus=4 cpu_shares=50 disk_size=200G filter=kyoko-isolation
+    memory=8192 vcpus=4 disk_size=200G filter=kyoko-isolation
     network=network=default,model=virtio,filterref.filter=$filter
     ;;
   *) echo 'Usage: bash hosts/create-vm.sh {asobi|kyoko|tsuzuri}' >&2; exit 1 ;;
@@ -75,7 +73,7 @@ printf 'instance-id: %s\nlocal-hostname: %s\n' "$vm" "$vm" > "$work_dir/meta-dat
 hosts_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 cloud-localds "$seed" "$hosts_dir/$vm/user-data.yaml" "$work_dir/meta-data"
 virt-install --name "$vm" \
-  --memory "$memory" --vcpus "$vcpus" --cpu host-passthrough --cputune shares="$cpu_shares" \
+  --memory "$memory" --vcpus "$vcpus" --cpu host-passthrough \
   --osinfo debian13 --boot uefi --import \
   --disk "path=$disk,format=qcow2,bus=virtio,discard=unmap" \
   --network "$network" \
