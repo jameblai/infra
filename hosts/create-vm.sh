@@ -8,7 +8,7 @@ case "$vm" in
     network="type=direct,source=$lan_interface,source_mode=bridge,model=virtio"
     ;;
   tsuzuri)
-    memory=12288 vcpus=8 disk_size=100G filter=tsuzuri-isolation
+    memory=16384 vcpus=8 disk_size=100G filter=tsuzuri-isolation
     network=network=default,model=virtio,filterref.filter=$filter
     ;;
   kyoko)
